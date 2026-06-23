@@ -1,0 +1,655 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;padding:1rem 0 1.5rem;position:sticky;top:0;background:var(--color-background-primary);z-index:10;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem}
+.nav button{font-size:12px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s}
+.nav button.active,.nav button:hover{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.section{display:none;animation:fadeIn 0.2s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:20px;font-weight:500;margin-bottom:1.5rem;color:var(--color-text-primary)}
+h3{font-size:16px;font-weight:500;margin:1.5rem 0 0.75rem;color:var(--color-text-primary)}
+h4{font-size:13px;font-weight:500;margin:1rem 0 0.5rem;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em}
+p{font-size:14px;line-height:1.7;margin-bottom:0.75rem;color:var(--color-text-primary)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin-left:6px}
+.b-high{background:#E6F1FB;color:#0C447C}
+.b-med{background:#EAF3DE;color:#27500A}
+.b-low{background:#FAEEDA;color:#633806}
+.b-max{background:#FCEBEB;color:#791F1F}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-warn{border-left:3px solid #E24B4A;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-danger);padding:0.75rem 1rem;margin:0.75rem 0;font-size:13px;color:var(--color-text-danger)}
+.card-tip{border-left:3px solid #378ADD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-info);padding:0.75rem 1rem;margin:0.75rem 0;font-size:13px;color:var(--color-text-info)}
+.card-success{border-left:3px solid #639922;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-success);padding:0.75rem 1rem;margin:0.75rem 0;font-size:13px;color:var(--color-text-success)}
+ul{padding-left:1.25rem;margin-bottom:0.75rem}
+ul li{font-size:14px;line-height:1.8;color:var(--color-text-primary)}
+code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+pre{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;overflow-x:auto;margin:0.75rem 0;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:0.75rem 0}
+th{text-align:left;padding:6px 10px;font-weight:500;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary)}
+td{padding:6px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.5rem}
+.topic-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.75rem 1rem}
+.w-label{font-size:11px;font-weight:500;margin-bottom:4px}
+.w-max{color:#791F1F;border-top:3px solid #E24B4A}
+.w-high{color:#0C447C;border-top:3px solid #378ADD}
+.w-med{color:#27500A;border-top:3px solid #639922}
+.w-low{color:#633806;border-top:3px solid #EF9F27}
+.topic-name{font-size:13px;font-weight:500}
+.topic-freq{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.stars{color:#EF9F27;font-size:12px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);margin:2px}
+.mcq-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.75rem 1rem;margin:0.75rem 0}
+.mcq-q{font-size:13px;font-weight:500;margin-bottom:0.5rem}
+.mcq-opt{font-size:13px;padding:2px 0;color:var(--color-text-secondary)}
+.mcq-opt.correct{color:var(--color-text-success);font-weight:500}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0.75rem 0}
+.formula-item{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:0.6rem 0.9rem}
+.formula-name{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px}
+.formula-val{font-family:var(--font-mono);font-size:13px;font-weight:500}
+.complexity-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.cmp-name{width:90px;font-family:var(--font-mono);font-weight:500}
+.cmp-bar-wrap{flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.cmp-bar{height:100%;border-radius:4px}
+.cmp-ex{width:120px;color:var(--color-text-secondary);font-size:12px}
+</style>
+
+<h2 class="sr-only">Complete Java & DSA Placement Exam Study Guide — MCQ preparation for programming fundamentals and data structures</h2>
+
+<div class="nav" id="nav">
+  <button class="active" onclick="show('priority')">Syllabus Analysis</button>
+  <button onclick="show('java')">Java Basics & OOP</button>
+  <button onclick="show('exceptions')">Exception Handling</button>
+  <button onclick="show('collections')">Collections</button>
+  <button onclick="show('dsa')">DSA — Search & Sort</button>
+  <button onclick="show('advanced')">DP & Graphs</button>
+  <button onclick="show('complexity')">Complexity</button>
+  <button onclick="show('revision')">🏆 Revision Sheet</button>
+</div>
+
+<div id="priority" class="section active">
+  <h2>Syllabus analysis — topic priority ranking</h2>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem">Topics ranked by expected MCQ frequency in placement exams. Study in this order.</p>
+
+  <h3>Highest weightage — must master</h3>
+  <div class="topic-grid">
+    <div class="topic-card w-max"><div class="w-label">★ Highest</div><div class="topic-name">OOP Concepts</div><div class="topic-freq">8–12 MCQs expected</div><div class="stars">★★★★★</div></div>
+    <div class="topic-card w-max"><div class="w-label">★ Highest</div><div class="topic-name">Time Complexity</div><div class="topic-freq">6–10 MCQs expected</div><div class="stars">★★★★★</div></div>
+    <div class="topic-card w-max"><div class="w-label">★ Highest</div><div class="topic-name">Sorting Algorithms</div><div class="topic-freq">5–8 MCQs expected</div><div class="stars">★★★★★</div></div>
+    <div class="topic-card w-max"><div class="w-label">★ Highest</div><div class="topic-name">Java Strings & Arrays</div><div class="topic-freq">5–7 MCQs expected</div><div class="stars">★★★★★</div></div>
+  </div>
+
+  <h3>High weightage</h3>
+  <div class="topic-grid">
+    <div class="topic-card w-high"><div class="w-label">High</div><div class="topic-name">Exception Handling</div><div class="topic-freq">4–6 MCQs expected</div><div class="stars">★★★★</div></div>
+    <div class="topic-card w-high"><div class="w-label">High</div><div class="topic-name">Collections Framework</div><div class="topic-freq">4–6 MCQs expected</div><div class="stars">★★★★</div></div>
+    <div class="topic-card w-high"><div class="w-label">High</div><div class="topic-name">Inheritance & Polymorphism</div><div class="topic-freq">4–5 MCQs expected</div><div class="stars">★★★★</div></div>
+    <div class="topic-card w-high"><div class="w-label">High</div><div class="topic-name">Searching Algorithms</div><div class="topic-freq">3–5 MCQs expected</div><div class="stars">★★★★</div></div>
+  </div>
+
+  <h3>Medium weightage</h3>
+  <div class="topic-grid">
+    <div class="topic-card w-med"><div class="w-label">Medium</div><div class="topic-name">Dynamic Programming</div><div class="topic-freq">3–4 MCQs expected</div><div class="stars">★★★</div></div>
+    <div class="topic-card w-med"><div class="w-label">Medium</div><div class="topic-name">Recursion</div><div class="topic-freq">2–4 MCQs expected</div><div class="stars">★★★</div></div>
+    <div class="topic-card w-med"><div class="w-label">Medium</div><div class="topic-name">Graph Algorithms</div><div class="topic-freq">2–4 MCQs expected</div><div class="stars">★★★</div></div>
+    <div class="topic-card w-med"><div class="w-label">Medium</div><div class="topic-name">Java Operators & Control</div><div class="topic-freq">2–3 MCQs expected</div><div class="stars">★★★</div></div>
+  </div>
+
+  <h3>Lower weightage</h3>
+  <div class="topic-grid">
+    <div class="topic-card w-low"><div class="w-label">Lower</div><div class="topic-name">Two Pointer / Sliding Window</div><div class="topic-freq">1–2 MCQs expected</div><div class="stars">★★</div></div>
+    <div class="topic-card w-low"><div class="w-label">Lower</div><div class="topic-name">Greedy Algorithms</div><div class="topic-freq">1–2 MCQs expected</div><div class="stars">★★</div></div>
+    <div class="topic-card w-low"><div class="w-label">Lower</div><div class="topic-name">Backtracking</div><div class="topic-freq">1 MCQ expected</div><div class="stars">★</div></div>
+  </div>
+
+  <div class="card-tip">Study the top 6 topics (OOP, Complexity, Sorting, Strings/Arrays, Exception Handling, Collections) and you'll likely cover 65–75% of all MCQs.</div>
+</div>
+
+<div id="java" class="section">
+  <h2>Java basics & OOP <span class="badge b-max">Highest priority</span></h2>
+
+  <h3>Java data types — must know</h3>
+  <table>
+    <tr><th>Type</th><th>Size</th><th>Default</th><th>Range</th></tr>
+    <tr><td><code>byte</code></td><td>1 byte / 8-bit</td><td>0</td><td>-128 to 127</td></tr>
+    <tr><td><code>short</code></td><td>2 bytes</td><td>0</td><td>-32768 to 32767</td></tr>
+    <tr><td><code>int</code></td><td>4 bytes</td><td>0</td><td>-2³¹ to 2³¹-1</td></tr>
+    <tr><td><code>long</code></td><td>8 bytes</td><td>0L</td><td>-2⁶³ to 2⁶³-1</td></tr>
+    <tr><td><code>float</code></td><td>4 bytes</td><td>0.0f</td><td>~7 digits precision</td></tr>
+    <tr><td><code>double</code></td><td>8 bytes</td><td>0.0d</td><td>~15 digits precision</td></tr>
+    <tr><td><code>char</code></td><td>2 bytes</td><td>'\u0000'</td><td>0 to 65535 (Unicode)</td></tr>
+    <tr><td><code>boolean</code></td><td>~1 bit</td><td>false</td><td>true / false</td></tr>
+  </table>
+  <div class="card-warn">Trap: char in Java is 2 bytes (Unicode), NOT 1 byte like C/C++. Java has no unsigned types.</div>
+
+  <h3>String class — high frequency MCQ source</h3>
+  <div class="card-tip">String is immutable in Java. Every modification creates a new String object.</div>
+  <table>
+    <tr><th>Method</th><th>Returns</th><th>Notes</th></tr>
+    <tr><td><code>s.length()</code></td><td>int</td><td>Note: arrays use <code>.length</code> (no parens)</td></tr>
+    <tr><td><code>s.charAt(i)</code></td><td>char</td><td>0-indexed</td></tr>
+    <tr><td><code>s.substring(a,b)</code></td><td>String</td><td>from index a, up to (not including) b</td></tr>
+    <tr><td><code>s.equals(t)</code></td><td>boolean</td><td>Content comparison — use this, NOT ==</td></tr>
+    <tr><td><code>s.equalsIgnoreCase(t)</code></td><td>boolean</td><td>Case-insensitive</td></tr>
+    <tr><td><code>s.indexOf(c)</code></td><td>int</td><td>Returns -1 if not found</td></tr>
+    <tr><td><code>s.toUpperCase()</code></td><td>String</td><td>New string; original unchanged</td></tr>
+    <tr><td><code>s.trim()</code></td><td>String</td><td>Removes leading/trailing whitespace</td></tr>
+    <tr><td><code>s.split(regex)</code></td><td>String[]</td><td>Returns array</td></tr>
+    <tr><td><code>String.valueOf(x)</code></td><td>String</td><td>Converts int/char etc. to String</td></tr>
+  </table>
+  <div class="card-warn">Trap: <code>s1 == s2</code> compares references, not content. Always use <code>.equals()</code>. String pool makes <code>"abc" == "abc"</code> true but <code>new String("abc") == new String("abc")</code> is false!</div>
+
+  <h3>OOP — core concepts</h3>
+
+  <h4>4 pillars — what each means</h4>
+  <table>
+    <tr><th>Pillar</th><th>Definition</th><th>Java keyword/mechanism</th></tr>
+    <tr><td>Encapsulation</td><td>Wrapping data + methods; restricting direct access</td><td><code>private</code> fields + getters/setters</td></tr>
+    <tr><td>Abstraction</td><td>Hiding implementation; showing only what's necessary</td><td><code>abstract class</code>, <code>interface</code></td></tr>
+    <tr><td>Inheritance</td><td>Child class acquires parent class properties</td><td><code>extends</code> (class), <code>implements</code> (interface)</td></tr>
+    <tr><td>Polymorphism</td><td>Same name, different behavior</td><td>Overloading (compile-time), Overriding (runtime)</td></tr>
+  </table>
+
+  <h4>Inheritance rules — trap-heavy</h4>
+  <ul>
+    <li>Java supports <strong>single inheritance</strong> for classes (no multiple inheritance)</li>
+    <li>Multiple inheritance achieved via <strong>interfaces</strong></li>
+    <li><code>super()</code> must be first statement in child constructor</li>
+    <li><code>final class</code> cannot be extended; <code>final method</code> cannot be overridden</li>
+    <li><code>private</code> members are NOT inherited</li>
+    <li>Constructor is NOT inherited</li>
+  </ul>
+  <div class="card-warn">Trap: Java does NOT support multiple class inheritance. A class can implement multiple interfaces but extend only one class.</div>
+
+  <h4>Abstract class vs interface</h4>
+  <table>
+    <tr><th>Feature</th><th>Abstract Class</th><th>Interface</th></tr>
+    <tr><td>Instantiate?</td><td>No</td><td>No</td></tr>
+    <tr><td>Constructor?</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Variables</td><td>Any type</td><td><code>public static final</code> only</td></tr>
+    <tr><td>Methods</td><td>Abstract + concrete</td><td>Abstract (default/static allowed Java 8+)</td></tr>
+    <tr><td>Multiple?</td><td>One only (extends)</td><td>Multiple (implements)</td></tr>
+    <tr><td>Access modifiers</td><td>Any</td><td><code>public</code> only</td></tr>
+    <tr><td>Keyword</td><td><code>abstract</code></td><td><code>interface</code> / <code>implements</code></td></tr>
+  </table>
+
+  <h4>Method overloading vs overriding</h4>
+  <table>
+    <tr><th>Feature</th><th>Overloading</th><th>Overriding</th></tr>
+    <tr><td>Also called</td><td>Compile-time / static polymorphism</td><td>Runtime / dynamic polymorphism</td></tr>
+    <tr><td>Where</td><td>Same class</td><td>Parent-child classes</td></tr>
+    <tr><td>Signature</td><td>Must differ (params)</td><td>Must be same</td></tr>
+    <tr><td>Return type</td><td>Can differ</td><td>Must be same (or covariant)</td></tr>
+    <tr><td><code>static</code> method?</td><td>Can overload</td><td>Cannot override (hides instead)</td></tr>
+    <tr><td><code>private</code> method?</td><td>Can overload</td><td>Cannot override</td></tr>
+  </table>
+
+  <h4>Access modifiers</h4>
+  <table>
+    <tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass</th><th>Other</th></tr>
+    <tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+    <tr><td>(default)</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+    <tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+    <tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  </table>
+
+  <h3>Most expected MCQ patterns</h3>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: What is the output?<br><pre>String s1 = "hello";
+String s2 = new String("hello");
+System.out.println(s1 == s2);</pre></div>
+    <div class="mcq-opt">A) true</div>
+    <div class="mcq-opt correct">B) false ✓</div>
+    <div class="mcq-opt">C) Compilation error</div>
+    <div class="mcq-opt">D) Runtime exception</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Which concept does method overriding demonstrate?</div>
+    <div class="mcq-opt">A) Encapsulation</div>
+    <div class="mcq-opt">B) Compile-time polymorphism</div>
+    <div class="mcq-opt correct">C) Runtime polymorphism ✓</div>
+    <div class="mcq-opt">D) Abstraction</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Which of the following is NOT inherited by a child class?</div>
+    <div class="mcq-opt">A) protected methods</div>
+    <div class="mcq-opt">B) public variables</div>
+    <div class="mcq-opt correct">C) private members ✓</div>
+    <div class="mcq-opt">D) default methods (same package)</div>
+  </div>
+
+  <h3>MCQ trigger keywords</h3>
+  <div>
+    <span class="pill">immutable → String</span>
+    <span class="pill">== vs equals → String comparison</span>
+    <span class="pill">IS-A → inheritance</span>
+    <span class="pill">HAS-A → composition</span>
+    <span class="pill">compile-time → overloading</span>
+    <span class="pill">runtime → overriding</span>
+    <span class="pill">cannot instantiate → abstract/interface</span>
+    <span class="pill">multiple inheritance → interfaces</span>
+    <span class="pill">final → cannot extend/override</span>
+  </div>
+</div>
+
+<div id="exceptions" class="section">
+  <h2>Exception handling <span class="badge b-high">High priority</span></h2>
+
+  <h3>Exception hierarchy</h3>
+  <pre>Throwable
+├── Error (JVM errors — do not catch these)
+│   ├── StackOverflowError
+│   └── OutOfMemoryError
+└── Exception
+    ├── Checked Exceptions (must handle)
+    │   ├── IOException
+    │   ├── SQLException
+    │   └── ClassNotFoundException
+    └── RuntimeException (unchecked)
+        ├── NullPointerException
+        ├── ArrayIndexOutOfBoundsException
+        ├── ClassCastException
+        ├── ArithmeticException
+        └── NumberFormatException</pre>
+
+  <h3>try-catch-finally rules</h3>
+  <ul>
+    <li><code>finally</code> block ALWAYS executes — even if return is in try or catch</li>
+    <li>Exception to above: <code>System.exit()</code> prevents finally from running</li>
+    <li>Multiple catch blocks — most specific exception must come first</li>
+    <li>catch(Exception e) catches all exceptions — put it last</li>
+    <li>A try block can exist without catch (with finally), or without finally (with catch)</li>
+  </ul>
+  <div class="card-warn">Trap: If both try and finally have return statements, the finally's return overrides the try's return.</div>
+
+  <h4>throw vs throws</h4>
+  <table>
+    <tr><th>throw</th><th>throws</th></tr>
+    <tr><td>Actually throws an exception object</td><td>Declares that method may throw an exception</td></tr>
+    <tr><td>Used inside method body</td><td>Used in method signature</td></tr>
+    <tr><td><code>throw new IOException("msg");</code></td><td><code>void method() throws IOException</code></td></tr>
+    <tr><td>Follows with single exception</td><td>Can list multiple exceptions</td></tr>
+  </table>
+
+  <h3>Checked vs unchecked</h3>
+  <table>
+    <tr><th>Checked</th><th>Unchecked (RuntimeException)</th></tr>
+    <tr><td>Checked at compile time</td><td>Checked at runtime</td></tr>
+    <tr><td>Must handle with try-catch or throws</td><td>Not mandatory to handle</td></tr>
+    <tr><td>IOException, SQLException, ClassNotFoundException</td><td>NPE, ArrayIndexOutOfBounds, ClassCast</td></tr>
+  </table>
+
+  <div class="mcq-box">
+    <div class="mcq-q">Q: What is the output?<br><pre>try { return 1; }
+finally { return 2; }</pre></div>
+    <div class="mcq-opt">A) 1</div>
+    <div class="mcq-opt correct">B) 2 ✓ (finally overrides)</div>
+    <div class="mcq-opt">C) Compilation error</div>
+    <div class="mcq-opt">D) Runtime exception</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: NullPointerException is a ___</div>
+    <div class="mcq-opt">A) Checked Exception</div>
+    <div class="mcq-opt">B) Error</div>
+    <div class="mcq-opt correct">C) Unchecked (Runtime) Exception ✓</div>
+    <div class="mcq-opt">D) Compile-time error</div>
+  </div>
+  <div class="card-warn">Trap: StackOverflowError and OutOfMemoryError are Errors, not Exceptions. They extend Throwable directly through Error, not Exception.</div>
+</div>
+
+<div id="collections" class="section">
+  <h2>Collections framework <span class="badge b-high">High priority</span></h2>
+
+  <h3>Collections hierarchy</h3>
+  <pre>Collection (interface)
+├── List (ordered, allows duplicates)
+│   ├── ArrayList  — dynamic array, O(1) get, O(n) insert
+│   └── LinkedList — doubly linked, O(1) add/remove at ends
+├── Set (no duplicates)
+│   ├── HashSet    — no order, O(1) operations
+│   ├── LinkedHashSet — insertion order, O(1)
+│   └── TreeSet    — sorted order, O(log n)
+└── Queue (FIFO)
+    ├── LinkedList (also implements Queue)
+    └── PriorityQueue — min-heap by default
+
+Map (key-value, NOT Collection interface)
+├── HashMap       — no order, O(1) average
+├── LinkedHashMap — insertion order
+└── TreeMap       — sorted by key, O(log n)</pre>
+
+  <h3>Comparison table</h3>
+  <table>
+    <tr><th>Class</th><th>Order</th><th>Nulls</th><th>Duplicates</th><th>Thread safe?</th></tr>
+    <tr><td>ArrayList</td><td>Insertion</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>LinkedList</td><td>Insertion</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>HashSet</td><td>None</td><td>1 null</td><td>No</td><td>No</td></tr>
+    <tr><td>LinkedHashSet</td><td>Insertion</td><td>1 null</td><td>No</td><td>No</td></tr>
+    <tr><td>TreeSet</td><td>Sorted</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td>HashMap</td><td>None</td><td>1 null key</td><td>Keys: No</td><td>No</td></tr>
+    <tr><td>TreeMap</td><td>Sorted</td><td>No null key</td><td>Keys: No</td><td>No</td></tr>
+    <tr><td>Vector</td><td>Insertion</td><td>Yes</td><td>Yes</td><td>Yes (sync)</td></tr>
+    <tr><td>Stack</td><td>LIFO</td><td>Yes</td><td>Yes</td><td>Yes (sync)</td></tr>
+  </table>
+  <div class="card-warn">Trap: HashMap allows 1 null key and multiple null values. TreeMap does NOT allow null keys. HashSet allows 1 null element.</div>
+
+  <h3>Key methods</h3>
+  <table>
+    <tr><th>Operation</th><th>ArrayList</th><th>HashMap</th><th>HashSet</th></tr>
+    <tr><td>Add</td><td><code>add(e)</code></td><td><code>put(k,v)</code></td><td><code>add(e)</code></td></tr>
+    <tr><td>Get</td><td><code>get(i)</code></td><td><code>get(k)</code></td><td>—</td></tr>
+    <tr><td>Remove</td><td><code>remove(i)</code></td><td><code>remove(k)</code></td><td><code>remove(e)</code></td></tr>
+    <tr><td>Size</td><td><code>size()</code></td><td><code>size()</code></td><td><code>size()</code></td></tr>
+    <tr><td>Contains</td><td><code>contains(e)</code></td><td><code>containsKey(k)</code></td><td><code>contains(e)</code></td></tr>
+  </table>
+
+  <h4>Iterator pattern</h4>
+  <pre>Iterator&lt;String&gt; it = list.iterator();
+while(it.hasNext()) {
+    String s = it.next();
+    if(s.equals("remove")) it.remove(); // safe removal
+}</pre>
+  <div class="card-warn">Trap: Modifying a collection while iterating with for-each causes ConcurrentModificationException. Use Iterator.remove() instead.</div>
+
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Which collection maintains insertion order AND disallows duplicates?</div>
+    <div class="mcq-opt">A) HashSet</div>
+    <div class="mcq-opt correct">B) LinkedHashSet ✓</div>
+    <div class="mcq-opt">C) TreeSet</div>
+    <div class="mcq-opt">D) ArrayList</div>
+  </div>
+</div>
+
+<div id="dsa" class="section">
+  <h2>Searching & sorting algorithms <span class="badge b-max">Highest priority</span></h2>
+
+  <h3>Searching</h3>
+  <table>
+    <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Requirement</th></tr>
+    <tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>None</td></tr>
+    <tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>Sorted array!</td></tr>
+  </table>
+  <div class="card-warn">Trap: Binary search requires a SORTED array. Applying it to unsorted data gives wrong results.</div>
+
+  <h3>Sorting algorithms — complete complexity table</h3>
+  <table>
+    <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+    <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+    <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr>
+    <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+    <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+    <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No</td></tr>
+  </table>
+  <div class="card-tip">Memory trick: "Bubble and Insertion are nice to already-sorted data (O(n) best case). Selection is always O(n²). Merge Sort is always O(n log n). Quick Sort's worst case is O(n²) when pivot is always min/max."</div>
+
+  <h4>Algorithm properties — key facts</h4>
+  <table>
+    <tr><th>Property</th><th>Winner</th></tr>
+    <tr><td>Best for small arrays</td><td>Insertion Sort</td></tr>
+    <tr><td>Best average performance</td><td>Quick Sort (in practice)</td></tr>
+    <tr><td>Guaranteed O(n log n) always</td><td>Merge Sort</td></tr>
+    <tr><td>Only stable O(n log n) sort</td><td>Merge Sort</td></tr>
+    <tr><td>Minimum swaps</td><td>Selection Sort</td></tr>
+    <tr><td>Best for nearly sorted data</td><td>Insertion Sort</td></tr>
+    <tr><td>Divide and conquer</td><td>Merge Sort, Quick Sort</td></tr>
+  </table>
+  <div class="card-warn">Trap: Quick Sort worst case is O(n²) — not O(n log n) always. This is a very common trap question.</div>
+
+  <h3>How each sort works — 1-line memory</h3>
+  <ul>
+    <li><strong>Bubble Sort</strong>: Repeatedly swap adjacent elements if out of order. Largest "bubbles up" each pass.</li>
+    <li><strong>Selection Sort</strong>: Find min element, swap to front. Repeat for remaining.</li>
+    <li><strong>Insertion Sort</strong>: Pick element, insert into correct position in sorted portion.</li>
+    <li><strong>Merge Sort</strong>: Divide in half recursively, merge sorted halves.</li>
+    <li><strong>Quick Sort</strong>: Pick pivot, partition (smaller left, larger right), recurse both sides.</li>
+  </ul>
+
+  <h3>Number of passes / comparisons</h3>
+  <table>
+    <tr><th>Algorithm</th><th>Passes to sort n elements</th><th>Comparisons (worst)</th></tr>
+    <tr><td>Bubble Sort</td><td>n-1 passes</td><td>n(n-1)/2</td></tr>
+    <tr><td>Selection Sort</td><td>n-1 passes</td><td>n(n-1)/2</td></tr>
+    <tr><td>Insertion Sort</td><td>n-1 passes</td><td>n(n-1)/2</td></tr>
+  </table>
+
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Which sorting algorithm has the same time complexity in best, average, and worst case?</div>
+    <div class="mcq-opt">A) Quick Sort</div>
+    <div class="mcq-opt correct">B) Merge Sort ✓</div>
+    <div class="mcq-opt">C) Bubble Sort</div>
+    <div class="mcq-opt">D) Insertion Sort</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Quick Sort's worst case occurs when:</div>
+    <div class="mcq-opt">A) Array is randomly shuffled</div>
+    <div class="mcq-opt">B) Array has duplicates</div>
+    <div class="mcq-opt correct">C) Pivot is always the smallest or largest element ✓</div>
+    <div class="mcq-opt">D) Array size is a prime number</div>
+  </div>
+</div>
+
+<div id="advanced" class="section">
+  <h2>Recursion, DP & graph algorithms <span class="badge b-med">Medium priority</span></h2>
+
+  <h3>Recursion fundamentals</h3>
+  <ul>
+    <li>Every recursive function needs a <strong>base case</strong> (stopping condition)</li>
+    <li>Without base case → StackOverflowError</li>
+    <li>Each recursive call adds a frame to the call stack</li>
+    <li>Space complexity of recursion = O(depth of recursion)</li>
+  </ul>
+  <pre>int factorial(int n) {
+    if (n == 0) return 1;  // base case
+    return n * factorial(n - 1);  // recursive case
+}</pre>
+  <div class="card-warn">Trap: Fibonacci using simple recursion is O(2ⁿ) — exponential. With memoization (DP) it becomes O(n).</div>
+
+  <h3>Dynamic programming — core patterns</h3>
+  <table>
+    <tr><th>Problem</th><th>Approach</th><th>Time</th><th>Space</th></tr>
+    <tr><td>Fibonacci</td><td>dp[i] = dp[i-1] + dp[i-2]</td><td>O(n)</td><td>O(n)</td></tr>
+    <tr><td>0/1 Knapsack</td><td>2D DP table, include/exclude each item</td><td>O(n×W)</td><td>O(n×W)</td></tr>
+    <tr><td>Coin Change</td><td>dp[amount] = min coins</td><td>O(amount×coins)</td><td>O(amount)</td></tr>
+    <tr><td>LCS</td><td>2D DP, match chars or skip</td><td>O(m×n)</td><td>O(m×n)</td></tr>
+  </table>
+
+  <h4>DP vs Greedy</h4>
+  <table>
+    <tr><th>DP</th><th>Greedy</th></tr>
+    <tr><td>Considers all subproblems</td><td>Makes locally optimal choice</td></tr>
+    <tr><td>Always gives optimal solution</td><td>May not always be optimal</td></tr>
+    <tr><td>Higher time/space</td><td>Faster</td></tr>
+    <tr><td>0/1 Knapsack, LCS</td><td>Fractional Knapsack, Huffman</td></tr>
+  </table>
+
+  <h3>Graph algorithms</h3>
+  <table>
+    <tr><th>Algorithm</th><th>Data structure</th><th>Time</th><th>Space</th><th>Use case</th></tr>
+    <tr><td>DFS</td><td>Stack (or recursion)</td><td>O(V+E)</td><td>O(V)</td><td>Path finding, cycle detection, topological sort</td></tr>
+    <tr><td>BFS</td><td>Queue</td><td>O(V+E)</td><td>O(V)</td><td>Shortest path (unweighted), level order</td></tr>
+    <tr><td>Dijkstra</td><td>Priority Queue (min-heap)</td><td>O((V+E) log V)</td><td>O(V)</td><td>Shortest path (weighted, non-negative)</td></tr>
+  </table>
+  <div class="card-warn">Trap: Dijkstra does NOT work with negative edge weights. Use Bellman-Ford for negative weights.</div>
+
+  <h4>BFS vs DFS quick comparison</h4>
+  <table>
+    <tr><th>Feature</th><th>BFS</th><th>DFS</th></tr>
+    <tr><td>Data structure</td><td>Queue (FIFO)</td><td>Stack (LIFO) / Recursion</td></tr>
+    <tr><td>Traversal</td><td>Level by level</td><td>Deep first</td></tr>
+    <tr><td>Shortest path</td><td>Yes (unweighted)</td><td>No</td></tr>
+    <tr><td>Memory</td><td>More (stores all neighbors)</td><td>Less (stores path only)</td></tr>
+    <tr><td>Complete?</td><td>Yes (finite graphs)</td><td>Not always (infinite)</td></tr>
+  </table>
+
+  <h3>Two Pointer & Sliding Window</h3>
+  <h4>Two pointer</h4>
+  <ul>
+    <li>Use when: finding pairs in sorted array, palindrome check, removing duplicates</li>
+    <li>Pattern: left pointer starts at 0, right at n-1; move based on condition</li>
+    <li>Time: O(n) instead of O(n²) brute force</li>
+  </ul>
+  <h4>Sliding window</h4>
+  <ul>
+    <li>Use when: max/min subarray of fixed size, longest substring with condition</li>
+    <li>Pattern: maintain window of size k; add new element, remove old</li>
+    <li>Time: O(n) instead of O(n×k)</li>
+  </ul>
+</div>
+
+<div id="complexity" class="section">
+  <h2>Time & space complexity <span class="badge b-max">Highest priority</span></h2>
+  <p style="font-size:13px;color:var(--color-text-secondary)">This topic appears in almost every placement paper. Master it completely.</p>
+
+  <h3>Big-O complexity — growth rate (slowest to fastest)</h3>
+  <div style="margin:1rem 0">
+    <div class="complexity-row"><span class="cmp-name">O(1)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:5%;background:#639922"></div></div><span class="cmp-ex">Array index access</span></div>
+    <div class="complexity-row"><span class="cmp-name">O(log n)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:15%;background:#378ADD"></div></div><span class="cmp-ex">Binary search</span></div>
+    <div class="complexity-row"><span class="cmp-name">O(n)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:30%;background:#EF9F27"></div></div><span class="cmp-ex">Linear search</span></div>
+    <div class="complexity-row"><span class="cmp-name">O(n log n)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:50%;background:#D85A30"></div></div><span class="cmp-ex">Merge sort</span></div>
+    <div class="complexity-row"><span class="cmp-name">O(n²)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:80%;background:#E24B4A"></div></div><span class="cmp-ex">Bubble/Selection sort</span></div>
+    <div class="complexity-row"><span class="cmp-name">O(2ⁿ)</span><div class="cmp-bar-wrap"><div class="cmp-bar" style="width:100%;background:#791F1F"></div></div><span class="cmp-ex">Recursive Fibonacci</span></div>
+  </div>
+
+  <h3>Algorithm complexity cheat sheet</h3>
+  <table>
+    <tr><th>Operation</th><th>Time Complexity</th></tr>
+    <tr><td>Array access by index</td><td>O(1)</td></tr>
+    <tr><td>Array search (unsorted)</td><td>O(n)</td></tr>
+    <tr><td>Binary search</td><td>O(log n)</td></tr>
+    <tr><td>Merge sort / Heap sort</td><td>O(n log n)</td></tr>
+    <tr><td>Bubble/Selection/Insertion (worst)</td><td>O(n²)</td></tr>
+    <tr><td>Quick sort (average)</td><td>O(n log n)</td></tr>
+    <tr><td>Quick sort (worst)</td><td>O(n²)</td></tr>
+    <tr><td>HashMap get/put (average)</td><td>O(1)</td></tr>
+    <tr><td>HashMap get/put (worst)</td><td>O(n)</td></tr>
+    <tr><td>ArrayList get</td><td>O(1)</td></tr>
+    <tr><td>ArrayList add (end)</td><td>O(1) amortized</td></tr>
+    <tr><td>ArrayList add (middle)</td><td>O(n)</td></tr>
+    <tr><td>LinkedList add (end)</td><td>O(1)</td></tr>
+    <tr><td>LinkedList get by index</td><td>O(n)</td></tr>
+    <tr><td>TreeMap/TreeSet operations</td><td>O(log n)</td></tr>
+    <tr><td>DFS / BFS</td><td>O(V + E)</td></tr>
+    <tr><td>Dijkstra (with heap)</td><td>O((V+E) log V)</td></tr>
+  </table>
+
+  <h3>How to calculate complexity</h3>
+  <h4>Rules</h4>
+  <ul>
+    <li>Single loop over n → O(n)</li>
+    <li>Nested loops over n → O(n²)</li>
+    <li>Loop halves each iteration → O(log n)</li>
+    <li>Loop of n with inner log n → O(n log n)</li>
+    <li>Drop constants: O(2n) = O(n); O(n + 100) = O(n)</li>
+    <li>Keep only dominant term: O(n² + n) = O(n²)</li>
+  </ul>
+
+  <div class="mcq-box">
+    <div class="mcq-q">Q: What is the time complexity of this code?<br><pre>for(int i=1; i&lt;=n; i*=2) {
+    System.out.println(i);
+}</pre></div>
+    <div class="mcq-opt">A) O(n)</div>
+    <div class="mcq-opt correct">B) O(log n) ✓ (i doubles each time)</div>
+    <div class="mcq-opt">C) O(n²)</div>
+    <div class="mcq-opt">D) O(n log n)</div>
+  </div>
+  <div class="mcq-box">
+    <div class="mcq-q">Q: Space complexity of Merge Sort is:</div>
+    <div class="mcq-opt">A) O(1)</div>
+    <div class="mcq-opt">B) O(log n)</div>
+    <div class="mcq-opt correct">C) O(n) ✓ (needs auxiliary array)</div>
+    <div class="mcq-opt">D) O(n log n)</div>
+  </div>
+</div>
+
+<div id="revision" class="section">
+  <h2>Ultimate placement revision sheet</h2>
+  <div class="card-tip">The 20% of concepts that fetch 80% of marks. Read this the night before your exam.</div>
+
+  <h3>Top formulas & complexities — must memorize</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="formula-name">Merge Sort</div><div class="formula-val">O(n log n) always, O(n) space</div></div>
+    <div class="formula-item"><div class="formula-name">Quick Sort</div><div class="formula-val">O(n log n) avg, O(n²) worst</div></div>
+    <div class="formula-item"><div class="formula-name">Binary Search</div><div class="formula-val">O(log n) — needs sorted array</div></div>
+    <div class="formula-item"><div class="formula-name">Bubble/Selection/Insertion</div><div class="formula-val">O(n²) worst, O(1) space</div></div>
+    <div class="formula-item"><div class="formula-name">DFS / BFS</div><div class="formula-val">O(V + E) time</div></div>
+    <div class="formula-item"><div class="formula-name">HashMap operations</div><div class="formula-val">O(1) average, O(n) worst</div></div>
+    <div class="formula-item"><div class="formula-name">Fibonacci (naive)</div><div class="formula-val">O(2ⁿ)</div></div>
+    <div class="formula-item"><div class="formula-name">Fibonacci (DP)</div><div class="formula-val">O(n) time, O(n) space</div></div>
+    <div class="formula-item"><div class="formula-name">0/1 Knapsack (DP)</div><div class="formula-val">O(n × W)</div></div>
+    <div class="formula-item"><div class="formula-name">LCS (DP)</div><div class="formula-val">O(m × n)</div></div>
+  </div>
+
+  <h3>Most repeated MCQ facts</h3>
+  <ul>
+    <li>String is <strong>immutable</strong>; use <code>StringBuilder</code> for mutable strings</li>
+    <li><code>==</code> checks reference; <code>.equals()</code> checks content for Strings</li>
+    <li>Java does NOT support multiple class inheritance</li>
+    <li>Interfaces have <code>public static final</code> variables by default</li>
+    <li><code>finally</code> always executes (except <code>System.exit()</code>)</li>
+    <li><code>finally</code> return overrides <code>try</code> return</li>
+    <li><code>throw</code> throws exception; <code>throws</code> declares it</li>
+    <li><code>NullPointerException</code> is unchecked (RuntimeException)</li>
+    <li><code>HashMap</code> allows 1 null key; <code>TreeMap</code> does not</li>
+    <li><code>HashSet</code> no order; <code>LinkedHashSet</code> insertion order; <code>TreeSet</code> sorted</li>
+    <li>Method overloading = compile-time polymorphism</li>
+    <li>Method overriding = runtime polymorphism</li>
+    <li>Merge Sort = only stable O(n log n) sort</li>
+    <li>Quick Sort worst case = already sorted + first/last element as pivot</li>
+    <li>Selection Sort = minimum swaps (n-1 swaps always)</li>
+    <li>Binary Search requires sorted data</li>
+    <li>BFS uses Queue; DFS uses Stack</li>
+    <li>BFS finds shortest path in unweighted graphs</li>
+    <li>Dijkstra fails with negative weights</li>
+    <li>char in Java = 2 bytes (Unicode)</li>
+    <li><code>int</code> range = -2³¹ to 2³¹-1 (approx ±2 billion)</li>
+  </ul>
+
+  <h3>Common traps to avoid</h3>
+  <table>
+    <tr><th>Trap</th><th>Correct answer</th></tr>
+    <tr><td>"Java supports multiple inheritance"</td><td>Only through interfaces, not classes</td></tr>
+    <tr><td>"Quick Sort is always O(n log n)"</td><td>Worst case is O(n²)</td></tr>
+    <tr><td>"finally may not execute"</td><td>It always executes, except System.exit()</td></tr>
+    <tr><td>"== compares String content"</td><td>== compares references; use .equals()</td></tr>
+    <tr><td>"HashMap is thread-safe"</td><td>No, use ConcurrentHashMap or synchronize</td></tr>
+    <tr><td>"char is 1 byte in Java"</td><td>char is 2 bytes (Unicode) in Java</td></tr>
+    <tr><td>"Dijkstra works with negative weights"</td><td>No — use Bellman-Ford</td></tr>
+    <tr><td>"Stack overflows are Exceptions"</td><td>StackOverflowError is an Error, not Exception</td></tr>
+    <tr><td>"Merge Sort uses O(1) space"</td><td>Merge Sort uses O(n) auxiliary space</td></tr>
+    <tr><td>"TreeMap allows null key"</td><td>TreeMap does NOT allow null keys</td></tr>
+  </table>
+
+  <h3>Most expected question types by topic</h3>
+  <table>
+    <tr><th>Topic</th><th>Expected question type</th></tr>
+    <tr><td>OOP</td><td>Output prediction (inheritance, overriding), abstract vs interface difference</td></tr>
+    <tr><td>Strings</td><td>Output of == vs equals, immutability, method return types</td></tr>
+    <tr><td>Exceptions</td><td>Checked vs unchecked, finally behavior, throw vs throws</td></tr>
+    <tr><td>Collections</td><td>Which class for which use case, null handling, ordering behavior</td></tr>
+    <tr><td>Sorting</td><td>Best/worst/average complexity, stable sort, which algorithm for which scenario</td></tr>
+    <tr><td>Complexity</td><td>Identify complexity of given code snippet, loop analysis</td></tr>
+    <tr><td>Graph</td><td>BFS vs DFS difference, Dijkstra limitation, time complexity</td></tr>
+    <tr><td>DP</td><td>Identify if DP or Greedy applies, complexity of DP solutions</td></tr>
+  </table>
+
+  <div class="card-success">If you know: OOP pillars + Java String traps + sorting complexities + exception rules + collections comparison + Big-O analysis → you are ready for 70–80% of placement MCQs.</div>
+
+  <div style="margin-top:1rem">
+    <button onclick="sendPrompt('Give me 20 practice MCQs on Java OOP and sorting algorithms with answers and explanations')">Practice MCQs — OOP & Sorting ↗</button>
+    <button style="margin-left:8px" onclick="sendPrompt('Quiz me on time complexity — give me code snippets and ask me to identify the Big-O')">Quiz me on complexity ↗</button>
+    <button style="margin-left:8px" onclick="sendPrompt('Give me tricky Java exception handling MCQs with detailed explanations')">Exception handling MCQs ↗</button>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav button');
+  const map = ['priority','java','exceptions','collections','dsa','advanced','complexity','revision'];
+  const idx = map.indexOf(id);
+  if(idx>=0) btns[idx].classList.add('active');
+}
+</script>

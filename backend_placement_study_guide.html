@@ -1,0 +1,776 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:15px;color:var(--color-text-primary);line-height:1.6}
+.wrap{padding:1rem 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.nav button{font-size:12px;padding:5px 12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button.active,.nav button:hover{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.section{display:none}.section.active{display:block}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+h2{font-size:16px;font-weight:500;margin:1.4rem 0 .6rem}
+h3{font-size:14px;font-weight:500;margin:.7rem 0 .35rem}
+p{margin-bottom:.6rem;font-size:13px;color:var(--color-text-secondary)}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:500}
+.badge-r{background:#FAECE7;color:#993C1D}
+.badge-h{background:#EEEDFE;color:#3C3489}
+.badge-m{background:#FAEEDA;color:#633806}
+.badge-l{background:#EAF3DE;color:#27500A}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin-bottom:.9rem}
+.card-hdr{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.card-hdr h2{margin:0;font-size:14px;flex:1}
+.card-body{display:none}.card-body.open{display:block;margin-top:.75rem}
+.imp{font-size:11px;padding:2px 7px;border-radius:10px;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.chev{font-size:14px;color:var(--color-text-tertiary);transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:.5rem 0}
+th{background:var(--color-background-secondary);padding:6px 9px;text-align:left;font-weight:500;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+td{padding:5px 9px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.code{font-family:var(--font-mono);background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--color-text-primary)}
+.cb{font-family:var(--font-mono);background:var(--color-background-secondary);padding:.65rem .9rem;border-radius:8px;font-size:11px;line-height:1.75;margin:.45rem 0;overflow-x:auto;white-space:pre;color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+ul,ol{padding-left:1.1rem;margin:.35rem 0}
+li{font-size:12px;color:var(--color-text-secondary);margin-bottom:2px}
+.trap{background:#FCEBEB;border-left:3px solid #E24B4A;border-radius:0 8px 8px 0;padding:.5rem .9rem;margin:.45rem 0}
+.trap p,.trap li{color:#A32D2D;font-size:12px}
+.tip{background:#E1F5EE;border-left:3px solid #1D9E75;border-radius:0 8px 8px 0;padding:.5rem .9rem;margin:.45rem 0}
+.tip p,.tip li{color:#085041;font-size:12px}
+.info{background:#E6F1FB;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;padding:.5rem .9rem;margin:.45rem 0}
+.info p,.info li{color:#0C447C;font-size:12px}
+.mcq{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:.65rem .9rem;margin:.45rem 0}
+.mcq-q{font-size:12px;font-weight:500;margin-bottom:.4rem;color:var(--color-text-primary)}
+.mcq-o{font-size:11px;color:var(--color-text-secondary)}
+.mcq-a{font-size:11px;color:#0F6E56;font-weight:500;margin-top:.3rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin:.35rem 0}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.final-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem;margin:.65rem 0}
+.fc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.65rem .8rem;border:0.5px solid var(--color-border-tertiary)}
+.fc h3{font-size:12px;margin-bottom:.35rem}
+.fc li{font-size:11px}
+.stat-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.65rem;margin-bottom:1.2rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.65rem;text-align:center}
+.stat-n{font-size:22px;font-weight:500}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Backend Development Placement Exam — Complete Study Guide covering REST API, SQL, JWT, Node.js, Linux, Git, and Docker</h2>
+
+<div style="margin-bottom:1.1rem">
+  <h1>Backend Development — Placement Study Guide</h1>
+  <p>REST API · Authentication · SQL · Node.js · Linux · Git · Docker</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.4rem">
+    <span class="badge badge-r">Highest</span><span class="badge badge-h">High</span><span class="badge badge-m">Medium</span><span class="badge badge-l">Low</span>
+    <span style="font-size:11px;color:var(--color-text-secondary);align-self:center">weightage</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="active" onclick="show('overview')">Rankings</button>
+  <button onclick="show('rest')">REST API</button>
+  <button onclick="show('auth')">Auth & JWT</button>
+  <button onclick="show('db')">SQL & DB</button>
+  <button onclick="show('node')">Node.js</button>
+  <button onclick="show('linux')">Linux</button>
+  <button onclick="show('git')">Git</button>
+  <button onclick="show('docker')">Docker</button>
+  <button onclick="show('final')">Ultimate Revision</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="section active" id="s-overview">
+  <div class="stat-g">
+    <div class="stat"><div class="stat-n" style="color:#993C1D">3</div><div class="stat-l">Highest topics</div></div>
+    <div class="stat"><div class="stat-n" style="color:#3C3489">4</div><div class="stat-l">High topics</div></div>
+    <div class="stat"><div class="stat-n" style="color:#633806">3</div><div class="stat-l">Medium topics</div></div>
+    <div class="stat"><div class="stat-n" style="color:#27500A">2</div><div class="stat-l">Low topics</div></div>
+  </div>
+  <table>
+    <tr><th>Topic</th><th>Tier</th><th>MCQ Freq</th><th>Importance</th><th>Question Pattern</th></tr>
+    <tr><td>SQL Queries, Joins, Normalization</td><td><span class="badge badge-r">Highest</span></td><td>5–7 / exam</td><td>10/10</td><td>Output prediction, join results, NF identification</td></tr>
+    <tr><td>JWT Authentication & Auth flow</td><td><span class="badge badge-r">Highest</span></td><td>4–5 / exam</td><td>10/10</td><td>Token structure, flow, hashing comparison</td></tr>
+    <tr><td>REST Architecture & HTTP Methods</td><td><span class="badge badge-r">Highest</span></td><td>4–5 / exam</td><td>9/10</td><td>Method identification, status codes, principles</td></tr>
+    <tr><td>Git Commands & Workflow</td><td><span class="badge badge-h">High</span></td><td>3–4 / exam</td><td>8/10</td><td>Command purpose, merge vs rebase, conflict</td></tr>
+    <tr><td>Node.js & Express.js</td><td><span class="badge badge-h">High</span></td><td>3–4 / exam</td><td>8/10</td><td>Event loop, module system, middleware</td></tr>
+    <tr><td>Docker Concepts</td><td><span class="badge badge-h">High</span></td><td>3–4 / exam</td><td>8/10</td><td>Image vs container, Dockerfile, compose</td></tr>
+    <tr><td>DB Indexing & Constraints</td><td><span class="badge badge-h">High</span></td><td>2–3 / exam</td><td>7/10</td><td>Index types, constraint rules</td></tr>
+    <tr><td>Linux Commands</td><td><span class="badge badge-m">Medium</span></td><td>2–3 / exam</td><td>7/10</td><td>Flag meanings, command output</td></tr>
+    <tr><td>Password Encryption</td><td><span class="badge badge-m">Medium</span></td><td>2–3 / exam</td><td>7/10</td><td>bcrypt vs md5, hashing vs encryption</td></tr>
+    <tr><td>NPM & Node Modules</td><td><span class="badge badge-m">Medium</span></td><td>1–2 / exam</td><td>6/10</td><td>package.json fields, require vs import</td></tr>
+    <tr><td>CRUD Operations</td><td><span class="badge badge-l">Low</span></td><td>1–2 / exam</td><td>5/10</td><td>Map to HTTP methods</td></tr>
+    <tr><td>JSON Handling</td><td><span class="badge badge-l">Low</span></td><td>1 / exam</td><td>4/10</td><td>parse vs stringify syntax</td></tr>
+  </table>
+  <div class="tip"><p>Study strategy: SQL + JWT + REST alone cover ~50% of questions. Add Git + Node + Docker and you hit ~80%. Master these 6 clusters first.</p></div>
+</div>
+
+<!-- REST API -->
+<div class="section" id="s-rest">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-r">Highest</span><h2>REST Architecture & HTTP Methods</h2><span class="imp">9/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>REST Principles (6 Constraints) — Frequently Tested</h3>
+      <ul>
+        <li><b>Client-Server</b> — separation of concerns; UI separate from data storage</li>
+        <li><b>Stateless</b> — each request contains ALL info needed; server stores NO session</li>
+        <li><b>Cacheable</b> — responses must define themselves as cacheable or not</li>
+        <li><b>Uniform Interface</b> — consistent resource identification via URIs</li>
+        <li><b>Layered System</b> — client can't tell if connected to end server or intermediary</li>
+        <li><b>Code on Demand</b> (optional) — server can send executable code to client</li>
+      </ul>
+      <div class="trap"><p>🚨 REST is NOT a protocol — it is an architectural style. HTTP is the protocol most commonly used with REST.</p></div>
+
+      <h3>HTTP Methods — CRUD Mapping</h3>
+      <table>
+        <tr><th>Method</th><th>CRUD</th><th>Action</th><th>Idempotent?</th><th>Body?</th></tr>
+        <tr><td><span class="code">GET</span></td><td>Read</td><td>Retrieve resource</td><td>Yes</td><td>No</td></tr>
+        <tr><td><span class="code">POST</span></td><td>Create</td><td>Create new resource</td><td>No</td><td>Yes</td></tr>
+        <tr><td><span class="code">PUT</span></td><td>Update</td><td>Replace entire resource</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><span class="code">PATCH</span></td><td>Update</td><td>Partial update</td><td>No</td><td>Yes</td></tr>
+        <tr><td><span class="code">DELETE</span></td><td>Delete</td><td>Remove resource</td><td>Yes</td><td>Optional</td></tr>
+      </table>
+      <div class="info"><p><b>Idempotent</b> = calling the same request multiple times produces the same result. GET, PUT, DELETE are idempotent. POST is NOT.</p></div>
+
+      <h3>HTTP Status Codes — Must Memorize</h3>
+      <table>
+        <tr><th>Code</th><th>Meaning</th><th>Common Use</th></tr>
+        <tr><td>200</td><td>OK</td><td>Successful GET/PUT</td></tr>
+        <tr><td>201</td><td>Created</td><td>Successful POST</td></tr>
+        <tr><td>204</td><td>No Content</td><td>Successful DELETE</td></tr>
+        <tr><td>400</td><td>Bad Request</td><td>Invalid input</td></tr>
+        <tr><td>401</td><td>Unauthorized</td><td>Not authenticated</td></tr>
+        <tr><td>403</td><td>Forbidden</td><td>Authenticated but no permission</td></tr>
+        <tr><td>404</td><td>Not Found</td><td>Resource missing</td></tr>
+        <tr><td>500</td><td>Internal Server Error</td><td>Server-side crash</td></tr>
+      </table>
+      <div class="trap"><p>🚨 401 vs 403: 401 = not logged in. 403 = logged in but NOT allowed. Very common exam trap!</p></div>
+
+      <h3>MCQ Triggers</h3>
+      <div class="pill-row"><span class="pill">idempotent</span><span class="pill">stateless</span><span class="pill">status code</span><span class="pill">which method to use</span><span class="pill">REST constraint</span></div>
+
+      <div class="mcq"><div class="mcq-q">Q: Which HTTP method is NOT idempotent?</div><div class="mcq-o">A) GET  B) PUT  C) POST  D) DELETE</div><div class="mcq-a">✅ C — POST creates a new resource each time → not idempotent</div></div>
+      <div class="mcq"><div class="mcq-q">Q: Which status code is returned for a successful resource creation via POST?</div><div class="mcq-o">A) 200  B) 201  C) 204  D) 301</div><div class="mcq-a">✅ B — 201 Created</div></div>
+      <div class="mcq"><div class="mcq-q">Q: Which REST constraint means the server does not store client session data?</div><div class="mcq-o">A) Cacheable  B) Stateless  C) Layered  D) Uniform Interface</div><div class="mcq-a">✅ B — Stateless</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="section" id="s-auth">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-r">Highest</span><h2>JWT Authentication</h2><span class="imp">10/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>JWT Structure — 3 Parts</h3>
+      <div class="cb">header.payload.signature
+      
+Header:  { "alg": "HS256", "typ": "JWT" }  → Base64URL encoded
+Payload: { "sub": "userId", "exp": 1234 }  → Base64URL encoded (NOT encrypted!)
+Signature: HMACSHA256(base64(header)+"."+base64(payload), secret)</div>
+      <div class="trap"><p>🚨 JWT payload is NOT encrypted — only Base64 encoded! Anyone can decode it. Never store passwords in JWT payload.</p></div>
+
+      <h3>JWT Authentication Flow</h3>
+      <ol>
+        <li>User sends credentials (username + password) → POST /login</li>
+        <li>Server verifies, generates JWT signed with secret key</li>
+        <li>Client stores JWT (localStorage or httpOnly cookie)</li>
+        <li>Client sends JWT in every request: <span class="code">Authorization: Bearer &lt;token&gt;</span></li>
+        <li>Server verifies signature on each request — no DB lookup needed</li>
+      </ol>
+
+      <h3>Authentication vs Authorization</h3>
+      <table>
+        <tr><th>Concept</th><th>Question asked</th><th>Example</th></tr>
+        <tr><td><b>Authentication</b></td><td>"Who are you?"</td><td>Login with username/password</td></tr>
+        <tr><td><b>Authorization</b></td><td>"What can you do?"</td><td>Admin can delete, user can only read</td></tr>
+      </table>
+      <div class="info"><p>Authentication happens BEFORE authorization. You must know WHO someone is before deciding WHAT they can access.</p></div>
+
+      <h3>JWT vs Session — Must Know Difference</h3>
+      <table>
+        <tr><th>Aspect</th><th>JWT (Token-based)</th><th>Session-based</th></tr>
+        <tr><td>State</td><td>Stateless</td><td>Stateful</td></tr>
+        <tr><td>Storage</td><td>Client side</td><td>Server side (session store)</td></tr>
+        <tr><td>Scalability</td><td>Better (no shared session store)</td><td>Harder (needs sticky sessions)</td></tr>
+        <tr><td>Revocation</td><td>Hard (token valid until expiry)</td><td>Easy (delete session)</td></tr>
+      </table>
+
+      <div class="mcq"><div class="mcq-q">Q: Which part of a JWT contains the user data?</div><div class="mcq-o">A) Header  B) Payload  C) Signature  D) All three</div><div class="mcq-a">✅ B — Payload contains claims/user data (but NOT encrypted)</div></div>
+      <div class="mcq"><div class="mcq-q">Q: JWT is stateless because:</div><div class="mcq-o">A) It uses cookies  B) Server stores no session; all info is in token  C) It encrypts data  D) It uses OAuth</div><div class="mcq-a">✅ B</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-m">Medium</span><h2>Password Encryption & Hashing</h2><span class="imp">7/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Hashing vs Encryption</h3>
+      <table>
+        <tr><th>Aspect</th><th>Hashing</th><th>Encryption</th></tr>
+        <tr><td>Reversible?</td><td>No (one-way)</td><td>Yes (two-way)</td></tr>
+        <tr><td>Use for passwords?</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Examples</td><td>bcrypt, SHA-256, MD5</td><td>AES, RSA</td></tr>
+        <tr><td>Key required?</td><td>No</td><td>Yes</td></tr>
+      </table>
+      <div class="trap"><p>🚨 MD5 and SHA-1 are considered WEAK for passwords (fast to brute-force). Use bcrypt/argon2 for passwords — they are slow by design (work factor).</p></div>
+
+      <h3>Salt — Critical Concept</h3>
+      <p>A <b>salt</b> is a random value added to password before hashing. Prevents rainbow table attacks. bcrypt auto-generates and stores salt.</p>
+      <div class="cb">// bcrypt example:
+const hash = await bcrypt.hash(password, 10); // 10 = salt rounds
+const valid = await bcrypt.compare(inputPassword, hash);</div>
+
+      <div class="mcq"><div class="mcq-q">Q: Why is bcrypt preferred over MD5 for password storage?</div><div class="mcq-o">A) bcrypt is reversible  B) bcrypt is faster  C) bcrypt uses a slow hashing algorithm with salt  D) MD5 uses encryption</div><div class="mcq-a">✅ C — slowness makes brute-force attacks impractical</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DATABASE -->
+<div class="section" id="s-db">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-r">Highest</span><h2>SQL Queries</h2><span class="imp">10/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>SQL Clause Order — Must Memorize</h3>
+      <div class="cb">SELECT columns
+FROM table
+JOIN other_table ON condition
+WHERE filter_condition
+GROUP BY column
+HAVING group_filter
+ORDER BY column ASC/DESC
+LIMIT n;</div>
+      <div class="info"><p>Memory trick: <b>S-F-J-W-G-H-O-L</b> → "Some Friendly Jokers Will Get Help On Laptops"</p></div>
+
+      <h3>WHERE vs HAVING</h3>
+      <table>
+        <tr><th>Clause</th><th>Filters</th><th>Used with</th></tr>
+        <tr><td><span class="code">WHERE</span></td><td>Individual rows (before grouping)</td><td>Cannot use aggregate functions</td></tr>
+        <tr><td><span class="code">HAVING</span></td><td>Groups (after GROUP BY)</td><td>CAN use aggregate functions</td></tr>
+      </table>
+      <div class="cb">SELECT dept, COUNT(*) as total
+FROM employees
+WHERE salary > 30000       -- filters rows first
+GROUP BY dept
+HAVING COUNT(*) > 5;       -- filters groups after</div>
+
+      <h3>Aggregate Functions</h3>
+      <table>
+        <tr><th>Function</th><th>Returns</th><th>Ignores NULL?</th></tr>
+        <tr><td><span class="code">COUNT(*)</span></td><td>All rows including NULL</td><td>No</td></tr>
+        <tr><td><span class="code">COUNT(col)</span></td><td>Non-NULL values only</td><td>Yes</td></tr>
+        <tr><td><span class="code">SUM(col)</span></td><td>Sum of non-NULL values</td><td>Yes</td></tr>
+        <tr><td><span class="code">AVG(col)</span></td><td>Average of non-NULL values</td><td>Yes</td></tr>
+        <tr><td><span class="code">MAX/MIN(col)</span></td><td>Highest/lowest value</td><td>Yes</td></tr>
+      </table>
+
+      <div class="mcq"><div class="mcq-q">Q: Which clause is used to filter results after GROUP BY?</div><div class="mcq-o">A) WHERE  B) FILTER  C) HAVING  D) AND</div><div class="mcq-a">✅ C — HAVING filters grouped results; WHERE filters rows</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-r">Highest</span><h2>SQL Joins</h2><span class="imp">10/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Join Types — Most Tested</h3>
+      <table>
+        <tr><th>Join</th><th>Returns</th><th>NULL rows?</th></tr>
+        <tr><td><span class="code">INNER JOIN</span></td><td>Only matching rows in BOTH tables</td><td>No</td></tr>
+        <tr><td><span class="code">LEFT JOIN</span></td><td>All left + matching right (NULL if no match)</td><td>Right side NULLs</td></tr>
+        <tr><td><span class="code">RIGHT JOIN</span></td><td>All right + matching left (NULL if no match)</td><td>Left side NULLs</td></tr>
+        <tr><td><span class="code">FULL OUTER JOIN</span></td><td>All rows from both, NULLs where no match</td><td>Both sides NULLs</td></tr>
+        <tr><td><span class="code">CROSS JOIN</span></td><td>Cartesian product (every combination)</td><td>No ON clause</td></tr>
+        <tr><td><span class="code">SELF JOIN</span></td><td>Table joined with itself</td><td>Uses aliases</td></tr>
+      </table>
+
+      <div class="cb">-- INNER JOIN example:
+SELECT e.name, d.dept_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.id;
+
+-- LEFT JOIN (all employees, even without dept):
+SELECT e.name, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;</div>
+
+      <div class="trap"><p>🚨 LEFT JOIN includes rows from left table even if no match in right — right-side columns will be NULL for unmatched rows. This is the most commonly tested join trap.</p></div>
+
+      <div class="mcq"><div class="mcq-q">Q: A LEFT JOIN returns:</div><div class="mcq-o">A) Only matching rows  B) All rows from right table + matches from left  C) All rows from left table + matching from right  D) Cartesian product</div><div class="mcq-a">✅ C</div></div>
+      <div class="mcq"><div class="mcq-q">Q: CROSS JOIN between table A (3 rows) and table B (4 rows) returns how many rows?</div><div class="mcq-o">A) 7  B) 3  C) 12  D) 4</div><div class="mcq-a">✅ C — Cartesian product = 3 × 4 = 12</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-r">Highest</span><h2>Normalization</h2><span class="imp">9/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Normal Forms — Must Know Each</h3>
+      <table>
+        <tr><th>Normal Form</th><th>Rule</th><th>Eliminates</th></tr>
+        <tr><td>1NF</td><td>Atomic values; no repeating groups; each column has single value</td><td>Multi-valued columns</td></tr>
+        <tr><td>2NF</td><td>Must be 1NF + no partial dependency (non-key column depends on PART of composite PK)</td><td>Partial dependencies</td></tr>
+        <tr><td>3NF</td><td>Must be 2NF + no transitive dependency (non-key depends on non-key)</td><td>Transitive dependencies</td></tr>
+        <tr><td>BCNF</td><td>Every determinant must be a candidate key (stricter than 3NF)</td><td>Anomalies 3NF misses</td></tr>
+      </table>
+
+      <div class="info"><p>Memory trick: <b>"1NF = Atomic. 2NF = No Partial. 3NF = No Transitive. BCNF = Every determinant is a key."</b></p></div>
+
+      <div class="trap"><p>🚨 2NF only applies when there is a COMPOSITE primary key. If PK is a single column, 2NF is automatically satisfied if 1NF is.</p></div>
+
+      <div class="mcq"><div class="mcq-q">Q: A table has composite PK (StudentID, CourseID). The column StudentName depends only on StudentID. This violates:</div><div class="mcq-o">A) 1NF  B) 2NF  C) 3NF  D) BCNF</div><div class="mcq-a">✅ B — 2NF violation: StudentName partially depends on only StudentID (part of composite PK)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-h">High</span><h2>Indexing & Constraints</h2><span class="imp">7/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Indexing</h3>
+      <p>An index speeds up data retrieval. Works like a book index — avoids full table scan.</p>
+      <table>
+        <tr><th>Index Type</th><th>Key Feature</th></tr>
+        <tr><td>Primary Index</td><td>Created on primary key, unique, auto</td></tr>
+        <tr><td>Unique Index</td><td>No duplicate values allowed</td></tr>
+        <tr><td>Clustered Index</td><td>Physically sorts table data (only 1 per table)</td></tr>
+        <tr><td>Non-clustered Index</td><td>Separate structure; multiple allowed</td></tr>
+        <tr><td>Composite Index</td><td>Index on multiple columns</td></tr>
+      </table>
+      <div class="trap"><p>🚨 Indexes speed up SELECT but SLOW DOWN INSERT/UPDATE/DELETE (index must be updated). Trade-off is a common exam question.</p></div>
+
+      <h3>Constraints</h3>
+      <table>
+        <tr><th>Constraint</th><th>Rule</th></tr>
+        <tr><td><span class="code">PRIMARY KEY</span></td><td>Unique + NOT NULL; only one per table</td></tr>
+        <tr><td><span class="code">FOREIGN KEY</span></td><td>References PK of another table; enforces referential integrity</td></tr>
+        <tr><td><span class="code">UNIQUE</span></td><td>No duplicates; allows one NULL</td></tr>
+        <tr><td><span class="code">NOT NULL</span></td><td>Column cannot have NULL value</td></tr>
+        <tr><td><span class="code">CHECK</span></td><td>Validates condition: <span class="code">CHECK (age >= 18)</span></td></tr>
+        <tr><td><span class="code">DEFAULT</span></td><td>Default value if none provided</td></tr>
+      </table>
+      <div class="trap"><p>🚨 PRIMARY KEY = UNIQUE + NOT NULL. UNIQUE alone still allows one NULL.</p></div>
+
+      <div class="mcq"><div class="mcq-q">Q: Which constraint ensures referential integrity between two tables?</div><div class="mcq-o">A) PRIMARY KEY  B) UNIQUE  C) FOREIGN KEY  D) CHECK</div><div class="mcq-a">✅ C — FOREIGN KEY references PK of parent table</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NODE.JS -->
+<div class="section" id="s-node">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-h">High</span><h2>Node.js Runtime & Event Loop</h2><span class="imp">8/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>What Node.js Is</h3>
+      <ul>
+        <li>JavaScript runtime built on V8 engine (not a framework, not a language)</li>
+        <li>Single-threaded but non-blocking via event loop</li>
+        <li>Best for I/O-heavy apps (APIs, real-time) — NOT for CPU-heavy computations</li>
+      </ul>
+
+      <h3>Event Loop Phases (order matters)</h3>
+      <ol>
+        <li>Timers — <span class="code">setTimeout</span>, <span class="code">setInterval</span></li>
+        <li>I/O callbacks — most async callbacks</li>
+        <li>Idle, prepare</li>
+        <li>Poll — wait for I/O</li>
+        <li>Check — <span class="code">setImmediate</span></li>
+        <li>Close callbacks</li>
+      </ol>
+      <div class="info"><p><span class="code">process.nextTick()</span> runs before any event loop phase (highest priority). <span class="code">Promise.then()</span> runs next (microtask queue). Then macrotasks (setTimeout etc.).</p></div>
+
+      <h3>CommonJS vs ES Modules</h3>
+      <table>
+        <tr><th>Feature</th><th>CommonJS</th><th>ES Modules</th></tr>
+        <tr><td>Syntax</td><td><span class="code">require() / module.exports</span></td><td><span class="code">import / export</span></td></tr>
+        <tr><td>Loading</td><td>Synchronous</td><td>Asynchronous</td></tr>
+        <tr><td>Default in Node.js</td><td>Yes</td><td>With .mjs or "type":"module"</td></tr>
+      </table>
+
+      <div class="mcq"><div class="mcq-q">Q: Node.js is best suited for:</div><div class="mcq-o">A) CPU-intensive tasks  B) Machine learning  C) I/O-heavy asynchronous applications  D) Heavy mathematical computation</div><div class="mcq-a">✅ C</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-h">High</span><h2>Express.js & Middleware</h2><span class="imp">8/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Express Basics</h3>
+      <div class="cb">const express = require('express');
+const app = express();
+
+app.use(express.json()); // middleware: parse JSON body
+
+app.get('/users', (req, res) => {
+  res.status(200).json({ users: [] });
+});
+
+app.post('/users', (req, res) => {
+  const data = req.body; // from JSON middleware
+  res.status(201).json({ message: 'Created' });
+});
+
+app.listen(3000);</div>
+
+      <h3>Middleware — Critical Concept</h3>
+      <p>Middleware = functions that have access to <span class="code">req</span>, <span class="code">res</span>, and <span class="code">next</span>. They execute in order.</p>
+      <ul>
+        <li>Application middleware: <span class="code">app.use(fn)</span></li>
+        <li>Router middleware: <span class="code">router.use(fn)</span></li>
+        <li>Error middleware: 4 parameters <span class="code">(err, req, res, next)</span></li>
+        <li>Built-in: <span class="code">express.json()</span>, <span class="code">express.static()</span></li>
+      </ul>
+      <div class="trap"><p>🚨 Must call <span class="code">next()</span> to pass control to next middleware. Forgetting <span class="code">next()</span> hangs the request.</p></div>
+
+      <h3>NPM Key Facts</h3>
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><span class="code">npm init</span></td><td>Creates package.json</td></tr>
+        <tr><td><span class="code">npm install pkg</span></td><td>Install + add to dependencies</td></tr>
+        <tr><td><span class="code">npm install pkg --save-dev</span></td><td>Add to devDependencies</td></tr>
+        <tr><td><span class="code">npm install</span></td><td>Install all from package.json</td></tr>
+        <tr><td><span class="code">npm start</span></td><td>Runs "start" script</td></tr>
+      </table>
+      <div class="trap"><p>🚨 <span class="code">dependencies</span> = needed in production. <span class="code">devDependencies</span> = only for development (testing, linting).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- LINUX -->
+<div class="section" id="s-linux">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-m">Medium</span><h2>Linux Commands — Complete Reference</h2><span class="imp">7/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Core Commands</h3>
+      <table>
+        <tr><th>Command</th><th>Full Name</th><th>Purpose</th><th>Key Flag</th></tr>
+        <tr><td><span class="code">ls</span></td><td>list</td><td>List directory contents</td><td><span class="code">-l</span> long format, <span class="code">-a</span> show hidden</td></tr>
+        <tr><td><span class="code">cd</span></td><td>change directory</td><td>Navigate directories</td><td><span class="code">cd ..</span> go up, <span class="code">cd ~</span> home</td></tr>
+        <tr><td><span class="code">pwd</span></td><td>print working directory</td><td>Show current path</td><td>none</td></tr>
+        <tr><td><span class="code">mkdir</span></td><td>make directory</td><td>Create directory</td><td><span class="code">-p</span> create parent dirs</td></tr>
+        <tr><td><span class="code">rm</span></td><td>remove</td><td>Delete files</td><td><span class="code">-r</span> recursive, <span class="code">-f</span> force</td></tr>
+        <tr><td><span class="code">cp</span></td><td>copy</td><td>Copy files/dirs</td><td><span class="code">-r</span> recursive for dirs</td></tr>
+        <tr><td><span class="code">mv</span></td><td>move</td><td>Move OR rename files</td><td>none</td></tr>
+        <tr><td><span class="code">grep</span></td><td>global regex print</td><td>Search text in files</td><td><span class="code">-i</span> case-insensitive, <span class="code">-r</span> recursive</td></tr>
+      </table>
+
+      <div class="trap"><p>🚨 <span class="code">rm -rf /</span> deletes EVERYTHING from root — most dangerous Linux command. <span class="code">mv</span> is also used to RENAME files (same as move to new name).</p></div>
+
+      <h3>Additional Important Commands</h3>
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><span class="code">chmod</span></td><td>Change file permissions (read=4, write=2, execute=1)</td></tr>
+        <tr><td><span class="code">chown</span></td><td>Change file owner</td></tr>
+        <tr><td><span class="code">cat</span></td><td>Display file contents</td></tr>
+        <tr><td><span class="code">touch</span></td><td>Create empty file or update timestamp</td></tr>
+        <tr><td><span class="code">ps</span></td><td>Show running processes</td></tr>
+        <tr><td><span class="code">kill</span></td><td>Terminate process by PID</td></tr>
+        <tr><td><span class="code">|</span> pipe</td><td>Pass output of one command as input to next</td></tr>
+      </table>
+
+      <h3>grep Usage</h3>
+      <div class="cb">grep "error" app.log          # find "error" in file
+grep -i "error" app.log      # case-insensitive
+grep -r "TODO" ./src         # search recursively in directory
+grep -n "error" app.log      # show line numbers</div>
+
+      <div class="mcq"><div class="mcq-q">Q: Which command shows the current working directory?</div><div class="mcq-o">A) ls  B) cd  C) pwd  D) cat</div><div class="mcq-a">✅ C — pwd (print working directory)</div></div>
+      <div class="mcq"><div class="mcq-q">Q: To delete a directory and all its contents recursively, the command is:</div><div class="mcq-o">A) rm dir  B) rm -r dir  C) del -r dir  D) rmdir dir</div><div class="mcq-a">✅ B — rm -r for recursive directory removal</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GIT -->
+<div class="section" id="s-git">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-h">High</span><h2>Git Commands & Workflow</h2><span class="imp">8/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Git Workflow — 3 Areas</h3>
+      <div class="cb">Working Directory  →  Staging Area  →  Repository (Local)  →  Remote (GitHub)
+       (edit files)      (git add)        (git commit)             (git push)</div>
+
+      <h3>Essential Commands</h3>
+      <table>
+        <tr><th>Command</th><th>Purpose</th><th>Key Detail</th></tr>
+        <tr><td><span class="code">git init</span></td><td>Initialize new repo</td><td>Creates .git directory</td></tr>
+        <tr><td><span class="code">git clone &lt;url&gt;</span></td><td>Copy remote repo locally</td><td>Already connected to origin</td></tr>
+        <tr><td><span class="code">git add .</span></td><td>Stage ALL changed files</td><td>Moves to staging area</td></tr>
+        <tr><td><span class="code">git commit -m "msg"</span></td><td>Save staged snapshot</td><td>Creates commit hash</td></tr>
+        <tr><td><span class="code">git push origin main</span></td><td>Upload commits to remote</td><td>Requires remote setup</td></tr>
+        <tr><td><span class="code">git pull</span></td><td>Fetch + merge from remote</td><td>= git fetch + git merge</td></tr>
+        <tr><td><span class="code">git merge &lt;branch&gt;</span></td><td>Merge branch into current</td><td>Creates merge commit</td></tr>
+        <tr><td><span class="code">git status</span></td><td>Show working tree status</td><td>Shows staged/unstaged</td></tr>
+        <tr><td><span class="code">git log</span></td><td>Show commit history</td><td>--oneline for compact</td></tr>
+        <tr><td><span class="code">git branch</span></td><td>List/create branches</td><td>-d to delete</td></tr>
+        <tr><td><span class="code">git checkout -b &lt;name&gt;</span></td><td>Create + switch to branch</td><td>Newer: git switch -c</td></tr>
+        <tr><td><span class="code">git stash</span></td><td>Temporarily save uncommitted work</td><td>git stash pop to restore</td></tr>
+        <tr><td><span class="code">git rebase</span></td><td>Reapply commits on new base</td><td>Cleaner history vs merge</td></tr>
+      </table>
+
+      <h3>Merge vs Rebase — Very Common Question</h3>
+      <table>
+        <tr><th>Aspect</th><th>git merge</th><th>git rebase</th></tr>
+        <tr><td>History</td><td>Preserves all history + merge commit</td><td>Rewrites history (linear)</td></tr>
+        <tr><td>Merge commit?</td><td>Yes (creates one)</td><td>No</td></tr>
+        <tr><td>Safe on shared branches?</td><td>Yes</td><td>No (rewrites history)</td></tr>
+        <tr><td>Clean history?</td><td>No (branchy)</td><td>Yes (linear)</td></tr>
+      </table>
+
+      <h3>git pull vs git fetch</h3>
+      <div class="info"><p><span class="code">git fetch</span> = download changes from remote but DON'T merge. <span class="code">git pull</span> = fetch + automatically merge. <span class="code">git pull = git fetch + git merge</span></p></div>
+
+      <div class="trap"><p>🚨 git add only stages files — does NOT create a commit. A commit only happens with git commit. Two separate steps!</p></div>
+
+      <div class="mcq"><div class="mcq-q">Q: Which command downloads changes from remote WITHOUT merging into local branch?</div><div class="mcq-o">A) git pull  B) git fetch  C) git clone  D) git sync</div><div class="mcq-a">✅ B — git fetch downloads but does not merge</div></div>
+      <div class="mcq"><div class="mcq-q">Q: What does git stash do?</div><div class="mcq-o">A) Deletes uncommitted changes  B) Commits all changes  C) Temporarily saves uncommitted changes  D) Creates a new branch</div><div class="mcq-a">✅ C</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCKER -->
+<div class="section" id="s-docker">
+  <div class="card">
+    <div class="card-hdr" onclick="tog(this)">
+      <span class="badge badge-h">High</span><h2>Docker Concepts</h2><span class="imp">8/10</span><span class="chev">▾</span>
+    </div>
+    <div class="card-body">
+      <h3>Image vs Container — Most Tested Difference</h3>
+      <table>
+        <tr><th>Aspect</th><th>Docker Image</th><th>Docker Container</th></tr>
+        <tr><td>What it is</td><td>Read-only blueprint/template</td><td>Running instance of an image</td></tr>
+        <tr><td>State</td><td>Immutable</td><td>Mutable (has writable layer)</td></tr>
+        <tr><td>Analogy</td><td>Class (blueprint)</td><td>Object (instance)</td></tr>
+        <tr><td>Created by</td><td>Dockerfile build</td><td>docker run &lt;image&gt;</td></tr>
+        <tr><td>Storage</td><td>Stored in registry</td><td>Lives on host</td></tr>
+      </table>
+
+      <div class="tip"><p>Memory trick: Image = Recipe. Container = Cooked dish made from the recipe. Many containers can be made from one image.</p></div>
+
+      <h3>Dockerfile — Key Instructions</h3>
+      <div class="cb">FROM node:18-alpine        # base image
+WORKDIR /app               # set working directory
+COPY package.json .        # copy files
+RUN npm install            # run during BUILD
+COPY . .                   # copy source
+EXPOSE 3000                # document port (informational)
+CMD ["node", "server.js"]  # run at CONTAINER start</div>
+
+      <h3>RUN vs CMD vs ENTRYPOINT</h3>
+      <table>
+        <tr><th>Instruction</th><th>When runs</th><th>Purpose</th></tr>
+        <tr><td><span class="code">RUN</span></td><td>During image build</td><td>Install dependencies, setup</td></tr>
+        <tr><td><span class="code">CMD</span></td><td>Container start (overridable)</td><td>Default command; can be overridden</td></tr>
+        <tr><td><span class="code">ENTRYPOINT</span></td><td>Container start (not easily overridden)</td><td>Main process; harder to override</td></tr>
+      </table>
+
+      <h3>Docker Compose</h3>
+      <p>Tool to define and run multi-container apps using a <span class="code">docker-compose.yml</span> file.</p>
+      <div class="cb">version: '3'
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_PASSWORD: secret</div>
+
+      <h3>Essential Docker Commands</h3>
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><span class="code">docker build -t name .</span></td><td>Build image from Dockerfile in current dir</td></tr>
+        <tr><td><span class="code">docker run -p 3000:3000 name</span></td><td>Run container (host:container port)</td></tr>
+        <tr><td><span class="code">docker ps</span></td><td>List running containers</td></tr>
+        <tr><td><span class="code">docker ps -a</span></td><td>List ALL containers (stopped too)</td></tr>
+        <tr><td><span class="code">docker stop &lt;id&gt;</span></td><td>Stop container gracefully</td></tr>
+        <tr><td><span class="code">docker rm &lt;id&gt;</span></td><td>Remove stopped container</td></tr>
+        <tr><td><span class="code">docker images</span></td><td>List local images</td></tr>
+        <tr><td><span class="code">docker pull &lt;image&gt;</span></td><td>Download image from registry</td></tr>
+        <tr><td><span class="code">docker compose up</span></td><td>Start all services in compose file</td></tr>
+      </table>
+
+      <h3>Docker vs VM</h3>
+      <table>
+        <tr><th>Aspect</th><th>Docker Container</th><th>Virtual Machine</th></tr>
+        <tr><td>OS</td><td>Shares host OS kernel</td><td>Full guest OS</td></tr>
+        <tr><td>Size</td><td>MBs</td><td>GBs</td></tr>
+        <tr><td>Startup time</td><td>Seconds</td><td>Minutes</td></tr>
+        <tr><td>Isolation</td><td>Process-level</td><td>Full hardware</td></tr>
+      </table>
+
+      <div class="mcq"><div class="mcq-q">Q: A Docker image is to a container as a __ is to an __:</div><div class="mcq-o">A) File : Folder  B) Class : Object  C) Server : Client  D) Process : Thread</div><div class="mcq-a">✅ B — Image (class/blueprint) → Container (running instance/object)</div></div>
+      <div class="mcq"><div class="mcq-q">Q: Which Dockerfile instruction runs during the container startup, NOT during build?</div><div class="mcq-o">A) RUN  B) COPY  C) CMD  D) FROM</div><div class="mcq-a">✅ C — CMD executes when container starts</div></div>
+      <div class="mcq"><div class="mcq-q">Q: docker run -p 8080:3000 means:</div><div class="mcq-o">A) Container port 8080 maps to host 3000  B) Host port 8080 maps to container port 3000  C) Both ports are 3000  D) Expose port 8080</div><div class="mcq-a">✅ B — format is always host:container</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="s-final">
+  <h2>Ultimate Placement Revision Sheet</h2>
+  <p style="margin-bottom:1rem">Top 20% concepts → 80% of marks. Read this right before the exam.</p>
+
+  <div class="final-grid">
+    <div class="fc" style="border-left:3px solid #E24B4A">
+      <h3>REST HTTP</h3>
+      <ul>
+        <li>POST = not idempotent</li>
+        <li>GET/PUT/DELETE = idempotent</li>
+        <li>201 = Created (POST)</li>
+        <li>401 = not authenticated</li>
+        <li>403 = authenticated, no permission</li>
+        <li>REST is stateless (no server sessions)</li>
+      </ul>
+    </div>
+    <div class="fc" style="border-left:3px solid #7F77DD">
+      <h3>JWT</h3>
+      <ul>
+        <li>3 parts: Header.Payload.Signature</li>
+        <li>Payload NOT encrypted (Base64 only)</li>
+        <li>Stateless — no DB lookup per request</li>
+        <li>Bearer token in Authorization header</li>
+        <li>Auth = who are you, Authz = what can you do</li>
+      </ul>
+    </div>
+    <div class="fc" style="border-left:3px solid #1D9E75">
+      <h3>SQL</h3>
+      <ul>
+        <li>INNER JOIN = only matching rows</li>
+        <li>LEFT JOIN = all left + matched right</li>
+        <li>CROSS JOIN = m×n rows</li>
+        <li>WHERE before group, HAVING after</li>
+        <li>COUNT(*) includes NULLs; COUNT(col) doesn't</li>
+        <li>PK = UNIQUE + NOT NULL</li>
+      </ul>
+    </div>
+    <div class="fc" style="border-left:3px solid #BA7517">
+      <h3>Normalization</h3>
+      <ul>
+        <li>1NF = atomic values</li>
+        <li>2NF = no partial dependency (composite PK)</li>
+        <li>3NF = no transitive dependency</li>
+        <li>BCNF = every determinant is candidate key</li>
+      </ul>
+    </div>
+    <div class="fc" style="border-left:3px solid #378ADD">
+      <h3>Git</h3>
+      <ul>
+        <li>add → staging, commit → repo</li>
+        <li>pull = fetch + merge</li>
+        <li>merge creates merge commit</li>
+        <li>rebase = linear history, rewrites</li>
+        <li>stash = temp save uncommitted</li>
+        <li>clone already has origin set</li>
+      </ul>
+    </div>
+    <div class="fc" style="border-left:3px solid #1D9E75">
+      <h3>Docker</h3>
+      <ul>
+        <li>Image = blueprint (immutable)</li>
+        <li>Container = running instance</li>
+        <li>RUN = build time</li>
+        <li>CMD = start time (overridable)</li>
+        <li>-p host:container port mapping</li>
+        <li>Compose = multi-container setup</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Most Important Rules & Formulas</h2>
+  <table>
+    <tr><th>Concept</th><th>Rule</th></tr>
+    <tr><td>Idempotent methods</td><td>GET, PUT, DELETE = idempotent. POST, PATCH = NOT idempotent</td></tr>
+    <tr><td>Status codes</td><td>2xx=success, 3xx=redirect, 4xx=client error, 5xx=server error</td></tr>
+    <tr><td>JWT payload</td><td>Base64 encoded ONLY — not encrypted; never store passwords</td></tr>
+    <tr><td>SQL order</td><td>SELECT→FROM→WHERE→GROUP BY→HAVING→ORDER BY→LIMIT</td></tr>
+    <tr><td>CROSS JOIN rows</td><td>Table A rows × Table B rows</td></tr>
+    <tr><td>2NF violation</td><td>Non-key col depends on PART of composite PK</td></tr>
+    <tr><td>3NF violation</td><td>Non-key col depends on another non-key col</td></tr>
+    <tr><td>Constraint rule</td><td>PRIMARY KEY = UNIQUE + NOT NULL combined</td></tr>
+    <tr><td>git pull</td><td>git fetch + git merge (two steps in one)</td></tr>
+    <tr><td>Docker port</td><td>-p hostPort:containerPort</td></tr>
+    <tr><td>bcrypt</td><td>Slow + salted = best for passwords. MD5 = weak/broken</td></tr>
+    <tr><td>Index trade-off</td><td>Speeds SELECT, slows INSERT/UPDATE/DELETE</td></tr>
+  </table>
+
+  <h2>Common Traps to Avoid</h2>
+  <div class="trap">
+    <ul>
+      <li><b>401 vs 403:</b> 401 = no credentials/not logged in. 403 = logged in but access denied. Memorize both.</li>
+      <li><b>POST is not idempotent:</b> calling same POST twice creates two resources</li>
+      <li><b>REST is NOT a protocol</b> — it's an architectural style. HTTP is the protocol.</li>
+      <li><b>JWT payload is NOT encrypted</b> — it's Base64 encoded. Decode it with any Base64 decoder!</li>
+      <li><b>Authentication ≠ Authorization:</b> Authentication = identity. Authorization = permission.</li>
+      <li><b>HAVING vs WHERE:</b> WHERE filters rows before grouping. HAVING filters groups after GROUP BY.</li>
+      <li><b>LEFT JOIN:</b> "All left table rows" not just matches. Right side is NULL for unmatched.</li>
+      <li><b>2NF only relevant</b> when composite PK exists. Single-column PK → 2NF is auto-satisfied.</li>
+      <li><b>git add ≠ git commit:</b> add only stages; commit saves the snapshot. Two steps!</li>
+      <li><b>git pull = git fetch + merge:</b> not just download — it merges too!</li>
+      <li><b>Docker RUN vs CMD:</b> RUN runs at build time; CMD runs when container starts.</li>
+      <li><b>Docker -p 8080:3000:</b> LEFT is host (your machine), RIGHT is container. Don't reverse!</li>
+      <li><b>Image vs Container:</b> Image is immutable. Container is a running, mutable instance.</li>
+      <li><b>MD5 for passwords = wrong:</b> MD5 is fast (attackable). Use bcrypt (intentionally slow).</li>
+      <li><b>mv also renames:</b> mv old.txt new.txt renames the file — not just moves.</li>
+    </ul>
+  </div>
+
+  <h2>Top 10 Most Expected MCQ Patterns</h2>
+  <div class="mcq"><div class="mcq-q">1. Which HTTP method should be used to partially update a resource?</div><div class="mcq-a">✅ PATCH (not PUT — PUT replaces the ENTIRE resource)</div></div>
+  <div class="mcq"><div class="mcq-q">2. What does the JWT signature verify?</div><div class="mcq-a">✅ That the token was not tampered with; signed using secret key with HMAC/RSA</div></div>
+  <div class="mcq"><div class="mcq-q">3. Table A has 5 rows, Table B has 3 rows. CROSS JOIN returns how many rows?</div><div class="mcq-a">✅ 15 rows (5 × 3 Cartesian product)</div></div>
+  <div class="mcq"><div class="mcq-q">4. StudentName depends on StudentID in a table with composite PK (StudentID, CourseID). Which NF is violated?</div><div class="mcq-a">✅ 2NF — partial dependency on only part of composite primary key</div></div>
+  <div class="mcq"><div class="mcq-q">5. Why does adding an index slow down INSERT operations?</div><div class="mcq-a">✅ Index data structure must be updated on every insert, adding overhead</div></div>
+  <div class="mcq"><div class="mcq-q">6. What is the difference between git merge and git rebase?</div><div class="mcq-a">✅ merge creates a merge commit + preserves history. rebase rewrites commits to create linear history. rebase is unsafe on shared branches.</div></div>
+  <div class="mcq"><div class="mcq-q">7. In Docker, what is the difference between EXPOSE and -p flag in docker run?</div><div class="mcq-a">✅ EXPOSE is documentation only (informs). -p actually publishes/maps the port to host.</div></div>
+  <div class="mcq"><div class="mcq-q">8. Which Node.js feature allows handling many concurrent connections with a single thread?</div><div class="mcq-a">✅ Event loop — non-blocking I/O with callbacks/promises</div></div>
+  <div class="mcq"><div class="mcq-q">9. What is the Express middleware signature?</div><div class="mcq-a">✅ (req, res, next) — error middleware has 4 params: (err, req, res, next)</div></div>
+  <div class="mcq"><div class="mcq-q">10. bcrypt vs MD5 for password hashing — which is better and why?</div><div class="mcq-a">✅ bcrypt — it's intentionally slow (configurable work factor) and auto-salts, making brute-force and rainbow table attacks impractical</div></div>
+
+  <h2>Memory Tricks Summary</h2>
+  <div class="tip">
+    <ul>
+      <li><b>SQL clause order:</b> "Some Friendly Jokers Will Get Help On Laptops" (SELECT FROM JOIN WHERE GROUP HAVING ORDER LIMIT)</li>
+      <li><b>Joins:</b> INNER = intersection only. LEFT = left side wins (all rows). CROSS = multiplication.</li>
+      <li><b>NF levels:</b> "1=Atomic, 2=No Partial, 3=No Transitive" — each builds on the previous</li>
+      <li><b>REST 401 vs 403:</b> "401 = not identified (no ID). 403 = identified but forbidden."</li>
+      <li><b>Docker Image vs Container:</b> "Image is the recipe, Container is the meal"</li>
+      <li><b>Docker -p:</b> "HOST first, CONTAINER second" — H before C alphabetically</li>
+      <li><b>JWT:</b> "Header.Payload.Signature — Payload is Public (not encrypted!)"</li>
+      <li><b>Git areas:</b> Working → Staging (add) → Repo (commit) → Remote (push)</li>
+      <li><b>bcrypt:</b> "b-CRYPT = brute-force resistant. MD5 = Must Discard (insecure)"</li>
+      <li><b>Node.js:</b> Single thread, non-blocking = handles I/O, bad at CPU</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('onclick').includes("'"+id+"'"));
+  });
+}
+function tog(hdr){
+  const body=hdr.nextElementSibling;
+  const chev=hdr.querySelector('.chev');
+  const open=body.classList.toggle('open');
+  if(chev){chev.classList.toggle('open',open);}
+}
+</script>

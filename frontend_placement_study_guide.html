@@ -1,0 +1,964 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:15px;color:var(--color-text-primary);line-height:1.6}
+.wrap{padding:1rem 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.nav button{font-size:12px;padding:5px 12px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button.active,.nav button:hover{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.section{display:none}.section.active{display:block}
+h1{font-size:20px;font-weight:500;margin-bottom:4px}
+h2{font-size:17px;font-weight:500;margin:1.5rem 0 .75rem;color:var(--color-text-primary)}
+h3{font-size:14px;font-weight:500;margin:.8rem 0 .4rem;color:var(--color-text-primary)}
+p{margin-bottom:.6rem;font-size:14px;color:var(--color-text-secondary)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:500}
+.badge-r{background:#FAECE7;color:#993C1D}.badge-h{background:#EEEDFE;color:#3C3489}.badge-m{background:#FAEEDA;color:#633806}.badge-l{background:#EAF3DE;color:#27500A}
+.topic-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.topic-header{display:flex;align-items:center;gap:10px;margin-bottom:.75rem;cursor:pointer;user-select:none}
+.topic-header h2{margin:0;font-size:15px}
+.topic-body{display:none}.topic-body.open{display:block}
+.importance{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:.6rem 0}
+th{background:var(--color-background-secondary);padding:7px 10px;text-align:left;font-weight:500;border:0.5px solid var(--color-border-tertiary)}
+td{padding:6px 10px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.code{font-family:var(--font-mono);background:var(--color-background-secondary);padding:2px 6px;border-radius:4px;font-size:12px;color:var(--color-text-primary)}
+.codeblock{font-family:var(--font-mono);background:var(--color-background-secondary);padding:.75rem 1rem;border-radius:8px;font-size:12px;line-height:1.7;margin:.5rem 0;overflow-x:auto;white-space:pre;color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+ul,ol{padding-left:1.2rem;margin:.4rem 0}
+li{font-size:13px;color:var(--color-text-secondary);margin-bottom:3px}
+.trap{background:#FCEBEB;border-left:3px solid #E24B4A;border-radius:0 8px 8px 0;padding:.6rem 1rem;margin:.5rem 0}
+.trap p,.trap li{color:#A32D2D;font-size:13px}
+.tip{background:#E1F5EE;border-left:3px solid #1D9E75;border-radius:0 8px 8px 0;padding:.6rem 1rem;margin:.5rem 0}
+.tip p,.tip li{color:#085041;font-size:13px}
+.info{background:#E6F1FB;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;padding:.6rem 1rem;margin:.5rem 0}
+.info p,.info li{color:#0C447C;font-size:13px}
+.mcq{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:.75rem 1rem;margin:.5rem 0}
+.mcq-q{font-size:13px;font-weight:500;margin-bottom:.5rem}
+.mcq-opts{font-size:12px;color:var(--color-text-secondary)}
+.mcq-ans{font-size:12px;color:#0F6E56;font-weight:500;margin-top:.4rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem;text-align:center}
+.stat-num{font-size:24px;font-weight:500;color:var(--color-text-primary)}
+.stat-lbl{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.chevron{margin-left:auto;font-size:16px;transition:transform .2s;display:inline-block}
+.open .chevron{transform:rotate(180deg)}
+.rank-bar{height:6px;border-radius:3px;background:var(--color-background-secondary);margin-top:4px}
+.rank-fill{height:100%;border-radius:3px}
+.final-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin:.75rem 0}
+.final-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem;border:0.5px solid var(--color-border-tertiary)}
+.final-card h3{font-size:13px;margin-bottom:.4rem}
+.final-card li{font-size:12px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Frontend Development Placement Exam Study Guide — Advanced JavaScript, React, Hooks, and Redux</h2>
+
+<div style="margin-bottom:1.25rem">
+  <h1>Frontend Placement Exam — Complete Study Guide</h1>
+  <p>Advanced JavaScript · React JS · React Hooks · Redux</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:.5rem">
+    <span class="badge badge-r">Highest</span>
+    <span class="badge badge-h">High</span>
+    <span class="badge badge-m">Medium</span>
+    <span class="badge badge-l">Low</span>
+    <span style="font-size:12px;color:var(--color-text-secondary);align-self:center">weightage categories</span>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Study guide sections">
+  <button class="active" onclick="showSection('overview')">📊 Topic Rankings</button>
+  <button onclick="showSection('js')">⚡ Advanced JS</button>
+  <button onclick="showSection('react')">⚛️ React JS</button>
+  <button onclick="showSection('hooks')">🪝 React Hooks</button>
+  <button onclick="showSection('redux')">🗃️ Redux</button>
+  <button onclick="showSection('final')">🎯 Ultimate Revision</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="section active" id="section-overview">
+  <h2>Syllabus Analysis & Topic Rankings</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-bottom:1.5rem">
+    <div class="stat-card"><div class="stat-num" style="color:#993C1D">4</div><div class="stat-lbl">Highest-weight topics</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#3C3489">6</div><div class="stat-lbl">High-weight topics</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#633806">8</div><div class="stat-lbl">Medium-weight topics</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#27500A">5</div><div class="stat-lbl">Low-weight topics</div></div>
+  </div>
+
+  <table>
+    <tr><th>Topic</th><th>Category</th><th>MCQ Freq</th><th>Importance</th><th>Typical Questions</th></tr>
+    <tr><td><b>Closures & Scope</b></td><td><span class="badge badge-r">Highest</span></td><td>4–6 / exam</td><td>10/10</td><td>Output prediction, bug spotting</td></tr>
+    <tr><td><b>Promises & Async/Await</b></td><td><span class="badge badge-r">Highest</span></td><td>4–5 / exam</td><td>10/10</td><td>Execution order, error handling</td></tr>
+    <tr><td><b>useState & useEffect</b></td><td><span class="badge badge-r">Highest</span></td><td>4–5 / exam</td><td>10/10</td><td>Re-renders, side effects</td></tr>
+    <tr><td><b>Redux Flow (Store/Actions/Reducers)</b></td><td><span class="badge badge-r">Highest</span></td><td>3–5 / exam</td><td>9/10</td><td>Data flow, pure functions</td></tr>
+    <tr><td><b>Event Bubbling</b></td><td><span class="badge badge-h">High</span></td><td>2–3 / exam</td><td>8/10</td><td>Propagation order, stopPropagation</td></tr>
+    <tr><td><b>Map / Filter / Reduce</b></td><td><span class="badge badge-h">High</span></td><td>3–4 / exam</td><td>8/10</td><td>Output prediction</td></tr>
+    <tr><td><b>ES6 Features</b></td><td><span class="badge badge-h">High</span></td><td>3–4 / exam</td><td>8/10</td><td>Syntax correctness, destructuring</td></tr>
+    <tr><td><b>useMemo & useCallback</b></td><td><span class="badge badge-h">High</span></td><td>2–3 / exam</td><td>8/10</td><td>When to use, performance</td></tr>
+    <tr><td><b>useReducer</b></td><td><span class="badge badge-h">High</span></td><td>2–3 / exam</td><td>7/10</td><td>Compared to Redux</td></tr>
+    <tr><td><b>Callbacks</b></td><td><span class="badge badge-m">Medium</span></td><td>2–3 / exam</td><td>7/10</td><td>Callback hell, higher-order functions</td></tr>
+    <tr><td><b>JSX & Components</b></td><td><span class="badge badge-m">Medium</span></td><td>2–3 / exam</td><td>7/10</td><td>Compilation, rules</td></tr>
+    <tr><td><b>Props & State</b></td><td><span class="badge badge-m">Medium</span></td><td>2–3 / exam</td><td>7/10</td><td>Mutability, lifting state</td></tr>
+    <tr><td><b>useContext</b></td><td><span class="badge badge-m">Medium</span></td><td>1–2 / exam</td><td>6/10</td><td>Context API vs Redux</td></tr>
+    <tr><td><b>React Routing</b></td><td><span class="badge badge-m">Medium</span></td><td>1–2 / exam</td><td>6/10</td><td>Route, Link, useNavigate</td></tr>
+    <tr><td><b>API Calls</b></td><td><span class="badge badge-l">Low</span></td><td>1–2 / exam</td><td>5/10</td><td>fetch vs axios, useEffect usage</td></tr>
+    <tr><td><b>Forms in React</b></td><td><span class="badge badge-l">Low</span></td><td>1–2 / exam</td><td>5/10</td><td>Controlled vs uncontrolled</td></tr>
+    <tr><td><b>Event Handling React</b></td><td><span class="badge badge-l">Low</span></td><td>1 / exam</td><td>4/10</td><td>Synthetic events</td></tr>
+  </table>
+
+  <div class="tip"><p>Study strategy: Master the <b>Highest</b> tier first — these 4 clusters account for ~60% of all questions. Highest + High tiers together cover ~85%.</p></div>
+</div>
+
+<!-- ADVANCED JS -->
+<div class="section" id="section-js">
+  <h2>Advanced JavaScript</h2>
+
+  <!-- Closures & Scope -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-r">Highest</span>
+      <h2>Closures &amp; Scope</h2>
+      <span class="importance">10/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p><b>Scope:</b> The region in code where a variable is accessible. JS has 3 scope types:</p>
+      <ul>
+        <li><b>Global scope</b> — accessible everywhere</li>
+        <li><b>Function scope</b> — accessible only inside the function (var)</li>
+        <li><b>Block scope</b> — accessible only inside {} block (let, const)</li>
+      </ul>
+      <p><b>Closure:</b> A function that remembers variables from its outer (enclosing) scope even after the outer function has returned.</p>
+      <div class="codeblock">function outer() {
+  let count = 0;             // outer variable
+  return function inner() { // inner function (closure)
+    count++;
+    return count;
+  };
+}
+const counter = outer();
+counter(); // 1
+counter(); // 2  ← count persists!</div>
+
+      <h3>High Frequency Concepts</h3>
+      <ul>
+        <li>var vs let vs const — hoisting & scope differences</li>
+        <li>The classic <code class="code">var in loop</code> closure trap</li>
+        <li>IIFE (Immediately Invoked Function Expression)</li>
+        <li>Lexical scope / Lexical environment</li>
+      </ul>
+
+      <h3>Must Memorize — var vs let vs const</h3>
+      <table>
+        <tr><th>Feature</th><th>var</th><th>let</th><th>const</th></tr>
+        <tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr>
+        <tr><td>Hoisting</td><td>Yes (undefined)</td><td>Yes (TDZ)</td><td>Yes (TDZ)</td></tr>
+        <tr><td>Re-declare</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Re-assign</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>Global object prop</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+      </table>
+
+      <div class="trap">
+        <p>🚨 Classic Loop Trap — most common exam question:</p>
+        <div class="codeblock">for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+// Output: 3 3 3  (NOT 0 1 2!)
+// Fix: use let instead of var
+// OR: use IIFE: (function(i){ setTimeout(...)  })(i)</div>
+      </div>
+
+      <h3>MCQ Triggers</h3>
+      <div class="pill-row"><span class="pill">what is the output</span><span class="pill">closure returns</span><span class="pill">var in for loop</span><span class="pill">hoisting</span><span class="pill">TDZ</span><span class="pill">lexical scope</span></div>
+
+      <h3>Expected MCQs</h3>
+      <div class="mcq"><div class="mcq-q">Q: What does the following log? <br><code class="code">let x = 10; function f() { console.log(x); let x = 20; } f();</code></div><div class="mcq-opts">A) 10  B) 20  C) undefined  D) ReferenceError</div><div class="mcq-ans">✅ D) ReferenceError — Temporal Dead Zone (TDZ): let is hoisted but not initialized</div></div>
+      <div class="mcq"><div class="mcq-q">Q: A closure is best defined as:</div><div class="mcq-opts">A) A function with no parameters  B) A function with access to its outer scope variables  C) A self-invoking function  D) An async function</div><div class="mcq-ans">✅ B</div></div>
+    </div>
+  </div>
+
+  <!-- Promises & Async/Await -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-r">Highest</span>
+      <h2>Promises &amp; Async/Await</h2>
+      <span class="importance">10/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p>A <b>Promise</b> represents a value that may be available now, in the future, or never. It has 3 states:</p>
+      <table>
+        <tr><th>State</th><th>Meaning</th><th>Transition</th></tr>
+        <tr><td>Pending</td><td>Initial state</td><td>→ Fulfilled or Rejected</td></tr>
+        <tr><td>Fulfilled</td><td>Operation succeeded</td><td>Final (immutable)</td></tr>
+        <tr><td>Rejected</td><td>Operation failed</td><td>Final (immutable)</td></tr>
+      </table>
+      <div class="codeblock">const p = new Promise((resolve, reject) => {
+  // async work here
+  resolve("success");  // or reject("error")
+});
+
+p.then(val => console.log(val))   // "success"
+ .catch(err => console.log(err))
+ .finally(() => console.log("done")); // always runs</div>
+
+      <h3>Promise Chaining vs Async/Await</h3>
+      <div class="grid2">
+        <div>
+          <h3>Promise chain</h3>
+          <div class="codeblock">fetch(url)
+  .then(r => r.json())
+  .then(data => use(data))
+  .catch(e => handle(e));</div>
+        </div>
+        <div>
+          <h3>Async/Await</h3>
+          <div class="codeblock">async function load() {
+  try {
+    const r = await fetch(url);
+    const data = await r.json();
+    use(data);
+  } catch(e) { handle(e); }
+}</div>
+        </div>
+      </div>
+
+      <h3>High Frequency Concepts</h3>
+      <ul>
+        <li><code class="code">Promise.all()</code> — all resolve or one rejects → fails fast</li>
+        <li><code class="code">Promise.allSettled()</code> — waits for all, gets all results</li>
+        <li><code class="code">Promise.race()</code> — first to settle wins</li>
+        <li><code class="code">Promise.any()</code> — first to fulfill wins</li>
+        <li>Execution order: sync → microtask queue (Promise) → macrotask (setTimeout)</li>
+      </ul>
+
+      <div class="trap">
+        <p>🚨 Execution Order Trap — very common:</p>
+        <div class="codeblock">console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+// Output: A D C B
+// Promises (microtasks) run before setTimeout (macrotasks)!</div>
+      </div>
+
+      <div class="trap">
+        <p>🚨 async function always returns a Promise — even if you return a plain value!</p>
+        <div class="codeblock">async function f() { return 42; }
+f(); // Returns Promise{42}, NOT 42
+f().then(v => console.log(v)); // 42</div>
+      </div>
+
+      <h3>Must Memorize</h3>
+      <ul>
+        <li>Microtask queue runs before macrotask queue</li>
+        <li><code class="code">await</code> can only be used inside <code class="code">async</code> functions</li>
+        <li><code class="code">Promise.all</code> fails fast on first rejection</li>
+        <li><code class="code">Promise.allSettled</code> never rejects — always fulfills with array of results</li>
+      </ul>
+
+      <div class="mcq"><div class="mcq-q">Q: What does Promise.all([p1, p2, p3]) do if p2 rejects?</div><div class="mcq-opts">A) Returns p1 and p3 results  B) Immediately rejects with p2's reason  C) Waits for all  D) Returns undefined</div><div class="mcq-ans">✅ B — Promise.all fails fast</div></div>
+    </div>
+  </div>
+
+  <!-- Map Filter Reduce -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>Map / Filter / Reduce</h2>
+      <span class="importance">8/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory & Key Differences</h3>
+      <table>
+        <tr><th>Method</th><th>Returns</th><th>Mutates?</th><th>Use when</th></tr>
+        <tr><td><code class="code">map()</code></td><td>New array (same length)</td><td>No</td><td>Transform each element</td></tr>
+        <tr><td><code class="code">filter()</code></td><td>New array (≤ original length)</td><td>No</td><td>Select elements</td></tr>
+        <tr><td><code class="code">reduce()</code></td><td>Single accumulated value</td><td>No</td><td>Accumulate to one value</td></tr>
+        <tr><td><code class="code">forEach()</code></td><td>undefined</td><td>No</td><td>Side effects only</td></tr>
+      </table>
+      <div class="codeblock">const nums = [1, 2, 3, 4, 5];
+
+nums.map(x => x * 2);       // [2,4,6,8,10]
+nums.filter(x => x > 2);    // [3,4,5]
+nums.reduce((acc, x) => acc + x, 0); // 15
+
+// reduce signature: arr.reduce(callback, initialValue)
+// callback args: (accumulator, currentValue, index, array)</div>
+
+      <div class="trap">
+        <p>🚨 reduce without initialValue — trap!</p>
+        <div class="codeblock">[].reduce((a, b) => a + b);        // TypeError: empty array!
+[].reduce((a, b) => a + b, 0);     // 0 — safe with initialValue</div>
+      </div>
+
+      <h3>MCQ Triggers</h3>
+      <div class="pill-row"><span class="pill">what does map return</span><span class="pill">filter output</span><span class="pill">reduce initial value</span><span class="pill">chaining array methods</span></div>
+
+      <div class="mcq"><div class="mcq-q">Q: What does [1,2,3].map(String) return?</div><div class="mcq-opts">A) ['1','2','3']  B) [1,2,3]  C) 'NaN'  D) Error</div><div class="mcq-ans">✅ A — String is passed as callback, converts each to string</div></div>
+    </div>
+  </div>
+
+  <!-- ES6 Features -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>ES6 Features</h2>
+      <span class="importance">8/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Must Know ES6 Features</h3>
+      <table>
+        <tr><th>Feature</th><th>Syntax</th><th>Key Point</th></tr>
+        <tr><td>Arrow functions</td><td><code class="code">const f = (x) => x*2</code></td><td>No own <code class="code">this</code>, no <code class="code">arguments</code></td></tr>
+        <tr><td>Template literals</td><td><code class="code">`Hello ${name}`</code></td><td>Multi-line, embedded expressions</td></tr>
+        <tr><td>Destructuring</td><td><code class="code">const {a,b} = obj</code></td><td>Array & object</td></tr>
+        <tr><td>Spread operator</td><td><code class="code">[...arr]</code></td><td>Shallow copy, merge</td></tr>
+        <tr><td>Rest parameter</td><td><code class="code">function f(...args)</code></td><td>Collects remaining args</td></tr>
+        <tr><td>Default params</td><td><code class="code">function f(x=10)</code></td><td>Used when arg is undefined</td></tr>
+        <tr><td>Classes</td><td><code class="code">class A extends B</code></td><td>Syntactic sugar over prototype</td></tr>
+        <tr><td>Modules</td><td><code class="code">import/export</code></td><td>Named vs default export</td></tr>
+      </table>
+
+      <h3>Arrow Function — Critical Difference</h3>
+      <div class="trap">
+        <p>🚨 Arrow functions do NOT have their own <code class="code">this</code> — they inherit from surrounding scope</p>
+        <div class="codeblock">const obj = {
+  name: "test",
+  regular: function() { return this.name; },  // "test"
+  arrow: () => this.name  // undefined (this = global/window)
+};</div>
+      </div>
+
+      <h3>Spread vs Rest</h3>
+      <div class="info">
+        <p><b>Spread</b> — expands: <code class="code">Math.max(...[1,2,3])</code> → expands array</p>
+        <p><b>Rest</b> — collects: <code class="code">function f(...args)</code> → collects into array</p>
+        <p>Same syntax <code class="code">...</code> — context determines which!</p>
+      </div>
+
+      <div class="mcq"><div class="mcq-q">Q: What is the output? <br><code class="code">const f = (...args) => args.length; console.log(f(1,2,3));</code></div><div class="mcq-opts">A) 1  B) [1,2,3]  C) 3  D) undefined</div><div class="mcq-ans">✅ C — Rest collects all args into array, args.length = 3</div></div>
+    </div>
+  </div>
+
+  <!-- Event Bubbling -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>Event Bubbling</h2>
+      <span class="importance">8/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p>When an event fires on an element, it propagates through 3 phases:</p>
+      <ol>
+        <li><b>Capture phase</b> — from window → document → target (down)</li>
+        <li><b>Target phase</b> — at the element itself</li>
+        <li><b>Bubble phase</b> — from target → document → window (up)</li>
+      </ol>
+      <div class="info">
+        <p><b>Default behavior:</b> Events bubble up by default. <code class="code">addEventListener</code> by default listens in bubble phase.</p>
+        <p>To capture: <code class="code">el.addEventListener('click', fn, true)</code> — 3rd arg = true</p>
+      </div>
+
+      <h3>Must Memorize — Stopping Propagation</h3>
+      <table>
+        <tr><th>Method</th><th>Effect</th></tr>
+        <tr><td><code class="code">e.stopPropagation()</code></td><td>Stops event from bubbling up</td></tr>
+        <tr><td><code class="code">e.stopImmediatePropagation()</code></td><td>Stops propagation AND other handlers on same element</td></tr>
+        <tr><td><code class="code">e.preventDefault()</code></td><td>Prevents default browser action (NOT propagation)</td></tr>
+      </table>
+
+      <div class="trap">
+        <p>🚨 <code class="code">preventDefault()</code> does NOT stop bubbling — very common trap!</p>
+      </div>
+
+      <p><b>Event Delegation:</b> Attach one listener to parent instead of many to children. Uses bubbling.</p>
+      <div class="codeblock">document.getElementById('list').addEventListener('click', (e) => {
+  if (e.target.tagName === 'LI') {
+    console.log('Clicked:', e.target.textContent);
+  }
+});</div>
+
+      <div class="mcq"><div class="mcq-q">Q: Which method stops event propagation but still allows other handlers on the same element to run?</div><div class="mcq-opts">A) preventDefault()  B) stopPropagation()  C) stopImmediatePropagation()  D) cancelBubble()</div><div class="mcq-ans">✅ B — stopPropagation() stops bubbling but allows other handlers on same element</div></div>
+    </div>
+  </div>
+
+  <!-- Callbacks -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-m">Medium</span>
+      <h2>Callbacks &amp; Functions</h2>
+      <span class="importance">7/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p>A <b>callback</b> is a function passed as argument to another function to be called later.</p>
+      <div class="codeblock">function doWork(callback) {
+  console.log("Working...");
+  callback();  // call the passed function
+}
+doWork(() => console.log("Done!"));</div>
+
+      <h3>Callback Hell → Solution: Promises/Async</h3>
+      <div class="codeblock">// Callback hell (pyramid of doom):
+getData(function(a) {
+  getMore(a, function(b) {
+    getEvenMore(b, function(c) {
+      // deeply nested...
+    });
+  });
+});</div>
+
+      <h3>Function Concepts</h3>
+      <table>
+        <tr><th>Concept</th><th>Definition</th></tr>
+        <tr><td>First-class functions</td><td>Functions can be assigned to vars, passed as args, returned</td></tr>
+        <tr><td>Higher-order function</td><td>Takes function as arg OR returns function (map, filter, reduce)</td></tr>
+        <tr><td>Pure function</td><td>Same input → always same output, no side effects</td></tr>
+        <tr><td>IIFE</td><td>Function that executes immediately: <code class="code">(function(){...})()</code></td></tr>
+        <tr><td>Currying</td><td>f(a)(b) = f(a,b) — converts multi-arg to chain of single-arg</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- REACT JS -->
+<div class="section" id="section-react">
+  <h2>React JS</h2>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-m">Medium</span>
+      <h2>JSX &amp; Components</h2>
+      <span class="importance">7/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>JSX Rules — All Frequently Tested</h3>
+      <ul>
+        <li>JSX compiles to <code class="code">React.createElement()</code> calls</li>
+        <li>Must return ONE root element (or use Fragment <code class="code">&lt;&gt;...&lt;/&gt;</code>)</li>
+        <li>Use <code class="code">className</code> instead of <code class="code">class</code></li>
+        <li>Use <code class="code">htmlFor</code> instead of <code class="code">for</code></li>
+        <li>Self-closing tags required: <code class="code">&lt;img /&gt;</code>, <code class="code">&lt;br /&gt;</code></li>
+        <li>JS expressions go inside <code class="code">{}</code> curly braces</li>
+        <li>Comments: <code class="code">{/* comment */}</code> NOT // inside JSX</li>
+      </ul>
+
+      <h3>Functional vs Class Components</h3>
+      <table>
+        <tr><th>Aspect</th><th>Functional</th><th>Class</th></tr>
+        <tr><td>Syntax</td><td>const C = () => {}</td><td>class C extends React.Component</td></tr>
+        <tr><td>State</td><td>useState hook</td><td>this.state</td></tr>
+        <tr><td>Lifecycle</td><td>useEffect</td><td>componentDidMount etc.</td></tr>
+        <tr><td>Preferred in 2024</td><td>✅ Yes</td><td>❌ Legacy</td></tr>
+      </table>
+
+      <div class="trap">
+        <p>🚨 Component names MUST start with capital letter: <code class="code">&lt;MyComponent&gt;</code> not <code class="code">&lt;myComponent&gt;</code> — lowercase = HTML tag</p>
+      </div>
+
+      <div class="mcq"><div class="mcq-q">Q: JSX is compiled to:</div><div class="mcq-opts">A) HTML directly  B) React.createElement() calls  C) JSON  D) TypeScript</div><div class="mcq-ans">✅ B</div></div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-m">Medium</span>
+      <h2>Props &amp; State</h2>
+      <span class="importance">7/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Props vs State — Critical Differences</h3>
+      <table>
+        <tr><th>Feature</th><th>Props</th><th>State</th></tr>
+        <tr><td>Mutability</td><td>Read-only (immutable)</td><td>Mutable (via setState/setter)</td></tr>
+        <tr><td>Ownership</td><td>Passed from parent</td><td>Owned by component</td></tr>
+        <tr><td>Re-render trigger</td><td>When parent re-renders</td><td>When state changes</td></tr>
+        <tr><td>Direction</td><td>Parent → Child (one-way)</td><td>Local to component</td></tr>
+      </table>
+
+      <div class="trap">
+        <p>🚨 NEVER mutate props directly — props are read-only. NEVER mutate state directly — always use setter function.</p>
+        <div class="codeblock">// Wrong:
+props.name = "new";     // ❌ mutation
+state.count = 5;        // ❌ direct mutation
+
+// Right:
+setCount(5);            // ✅ use setter</div>
+      </div>
+
+      <h3>Lifting State Up</h3>
+      <p>When siblings need to share state — move state to their common parent and pass down via props + callback.</p>
+
+      <div class="mcq"><div class="mcq-q">Q: Which of the following is TRUE about props?</div><div class="mcq-opts">A) Props can be modified by child  B) Props flow from child to parent  C) Props are read-only  D) Props trigger re-render only when explicitly called</div><div class="mcq-ans">✅ C</div></div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-m">Medium</span>
+      <h2>Routing, Forms &amp; API Calls</h2>
+      <span class="importance">6/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>React Router v6 Key Elements</h3>
+      <table>
+        <tr><th>Component/Hook</th><th>Purpose</th></tr>
+        <tr><td><code class="code">&lt;BrowserRouter&gt;</code></td><td>Wraps app, provides routing context</td></tr>
+        <tr><td><code class="code">&lt;Routes&gt;</code></td><td>Container for Route elements</td></tr>
+        <tr><td><code class="code">&lt;Route path="/x" element={&lt;C/&gt;}&gt;</code></td><td>Maps URL to component</td></tr>
+        <tr><td><code class="code">&lt;Link to="/x"&gt;</code></td><td>Navigation without page reload</td></tr>
+        <tr><td><code class="code">useNavigate()</code></td><td>Programmatic navigation</td></tr>
+        <tr><td><code class="code">useParams()</code></td><td>Get URL params (:id)</td></tr>
+      </table>
+
+      <h3>Controlled vs Uncontrolled Forms</h3>
+      <table>
+        <tr><th>Aspect</th><th>Controlled</th><th>Uncontrolled</th></tr>
+        <tr><td>Data stored in</td><td>React state (useState)</td><td>DOM (useRef)</td></tr>
+        <tr><td>Source of truth</td><td>React</td><td>DOM</td></tr>
+        <tr><td>Preferred</td><td>✅ Yes</td><td>❌ Less common</td></tr>
+      </table>
+
+      <div class="tip">
+        <p><b>API Calls pattern:</b> Always make API calls inside <code class="code">useEffect</code> — never at top level.</p>
+        <div class="codeblock">useEffect(() => {
+  fetch('/api/data')
+    .then(r => r.json())
+    .then(data => setData(data));
+}, []); // empty deps = run once on mount</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOOKS -->
+<div class="section" id="section-hooks">
+  <h2>React Hooks</h2>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-r">Highest</span>
+      <h2>useState &amp; useEffect</h2>
+      <span class="importance">10/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>useState</h3>
+      <div class="codeblock">const [state, setState] = useState(initialValue);
+// - state: current value
+// - setState: function to update
+// - initialValue: can be value or function (lazy init)</div>
+
+      <h3>useState Key Rules</h3>
+      <ul>
+        <li>State updates are <b>asynchronous</b> — new value not available immediately</li>
+        <li>State updates trigger <b>re-render</b></li>
+        <li>Use functional update when new state depends on old: <code class="code">setCount(prev => prev + 1)</code></li>
+        <li>Objects/arrays: must spread to create new reference: <code class="code">setObj({...obj, key: val})</code></li>
+      </ul>
+
+      <div class="trap">
+        <p>🚨 Stale state trap:</p>
+        <div class="codeblock">// Wrong — stale closure:
+setCount(count + 1);
+setCount(count + 1); // still uses old count!
+
+// Right — functional update:
+setCount(prev => prev + 1);
+setCount(prev => prev + 1); // correctly uses latest</div>
+      </div>
+
+      <h3>useEffect</h3>
+      <div class="codeblock">useEffect(() => {
+  // effect logic (side effects)
+  return () => {
+    // cleanup function (optional)
+  };
+}, [dependencies]); // dependency array</div>
+
+      <h3>useEffect Dependency Array — Most Tested</h3>
+      <table>
+        <tr><th>Dependency Array</th><th>When Effect Runs</th></tr>
+        <tr><td>Not provided</td><td>After EVERY render</td></tr>
+        <tr><td><code class="code">[]</code> empty</td><td>Only on mount (once)</td></tr>
+        <tr><td><code class="code">[a, b]</code></td><td>On mount + when a or b changes</td></tr>
+        <tr><td>Cleanup returned</td><td>Before next effect + on unmount</td></tr>
+      </table>
+
+      <div class="trap">
+        <p>🚨 Hooks Rules — violations cause errors:</p>
+        <ul>
+          <li>Only call hooks at <b>top level</b> — not inside loops, conditions, nested functions</li>
+          <li>Only call hooks in <b>React functions</b> — not regular JS functions</li>
+        </ul>
+      </div>
+
+      <div class="mcq"><div class="mcq-q">Q: What is the output of rendering if useEffect has [] as dependency array?</div><div class="mcq-opts">A) Runs after every render  B) Never runs  C) Runs once after initial render  D) Runs only on unmount</div><div class="mcq-ans">✅ C</div></div>
+      <div class="mcq"><div class="mcq-q">Q: You need to fetch data when userId changes. What is the correct dependency array?</div><div class="mcq-opts">A) []  B) [userId]  C) No array  D) [data]</div><div class="mcq-ans">✅ B</div></div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>useMemo &amp; useCallback</h2>
+      <span class="importance">8/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Difference</h3>
+      <table>
+        <tr><th>Hook</th><th>Memoizes</th><th>Returns</th><th>Use when</th></tr>
+        <tr><td><code class="code">useMemo</code></td><td>Result of a computation</td><td>The value</td><td>Expensive calculations</td></tr>
+        <tr><td><code class="code">useCallback</code></td><td>The function itself</td><td>The function</td><td>Passing callbacks to children</td></tr>
+      </table>
+      <div class="codeblock">// useMemo — memoize computed value:
+const result = useMemo(() => expensiveCalc(a, b), [a, b]);
+
+// useCallback — memoize function:
+const handleClick = useCallback(() => {
+  doSomething(id);
+}, [id]);</div>
+
+      <div class="info">
+        <p><b>Memory trick:</b> useMemo → Memoizes the <b>result</b>. useCallback → Memoizes the <b>callback</b>.</p>
+        <p><b>useCallback(fn, deps)</b> = <b>useMemo(() => fn, deps)</b></p>
+      </div>
+
+      <h3>When to Use</h3>
+      <ul>
+        <li>Use <b>useMemo</b> for expensive computations (sorting large arrays, complex math)</li>
+        <li>Use <b>useCallback</b> when passing callbacks to child components wrapped in React.memo</li>
+        <li>Do NOT over-use — memoization itself has cost. Only use when there's a performance problem.</li>
+      </ul>
+
+      <div class="mcq"><div class="mcq-q">Q: Which hook should you use to prevent a child component from re-rendering when the parent passes a function prop?</div><div class="mcq-opts">A) useMemo  B) useCallback  C) useEffect  D) useRef</div><div class="mcq-ans">✅ B — useCallback memoizes the function reference</div></div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-m">Medium</span>
+      <h2>useContext</h2>
+      <span class="importance">6/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p>useContext solves <b>prop drilling</b> — passing props through many intermediate components.</p>
+      <div class="codeblock">// 1. Create context:
+const ThemeContext = React.createContext(defaultValue);
+
+// 2. Provide:
+&lt;ThemeContext.Provider value={theme}&gt;
+  &lt;App /&gt;
+&lt;/ThemeContext.Provider&gt;
+
+// 3. Consume in any child:
+const theme = useContext(ThemeContext);</div>
+
+      <h3>useContext vs Redux</h3>
+      <table>
+        <tr><th>Feature</th><th>useContext</th><th>Redux</th></tr>
+        <tr><td>Best for</td><td>Simple/medium global state</td><td>Complex state, large apps</td></tr>
+        <tr><td>DevTools</td><td>No</td><td>Yes (Redux DevTools)</td></tr>
+        <tr><td>Boilerplate</td><td>Less</td><td>More</td></tr>
+        <tr><td>Performance</td><td>Re-renders all consumers</td><td>Selective updates</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>useReducer</h2>
+      <span class="importance">7/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Core Theory</h3>
+      <p>Alternative to useState for complex state logic. Follows Redux pattern.</p>
+      <div class="codeblock">const [state, dispatch] = useReducer(reducer, initialState);
+
+function reducer(state, action) {
+  switch(action.type) {
+    case 'INCREMENT': return { count: state.count + 1 };
+    case 'DECREMENT': return { count: state.count - 1 };
+    default: return state;
+  }
+}
+
+// Usage:
+dispatch({ type: 'INCREMENT' });
+dispatch({ type: 'ADD', payload: 5 });</div>
+
+      <h3>useReducer vs useState</h3>
+      <table>
+        <tr><th>Aspect</th><th>useState</th><th>useReducer</th></tr>
+        <tr><td>Best for</td><td>Simple/single state</td><td>Complex/multiple related state</td></tr>
+        <tr><td>Update method</td><td>setState(newVal)</td><td>dispatch({type, payload})</td></tr>
+        <tr><td>Logic location</td><td>In component</td><td>In reducer (testable)</td></tr>
+        <tr><td>Like Redux?</td><td>No</td><td>Yes (mini Redux)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- REDUX -->
+<div class="section" id="section-redux">
+  <h2>Redux</h2>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-r">Highest</span>
+      <h2>Redux Core Concepts</h2>
+      <span class="importance">9/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Redux Data Flow — The Golden Rule</h3>
+      <div class="info">
+        <p><b>Unidirectional flow:</b> UI → dispatch(action) → reducer(state, action) → new state → Store → UI updates</p>
+      </div>
+
+      <h3>Core Building Blocks</h3>
+      <table>
+        <tr><th>Concept</th><th>Definition</th><th>Key Rule</th></tr>
+        <tr><td><b>Store</b></td><td>Single object holding app state</td><td>Single source of truth</td></tr>
+        <tr><td><b>Action</b></td><td>Plain JS object with type field</td><td>Must have <code class="code">type</code> property</td></tr>
+        <tr><td><b>Reducer</b></td><td>Pure function: (state, action) → newState</td><td>Must be pure, no side effects</td></tr>
+        <tr><td><b>Dispatch</b></td><td>Function to send action to store</td><td>Only way to update state</td></tr>
+        <tr><td><b>Selector</b></td><td>Function to read from store</td><td>useSelector in React-Redux</td></tr>
+      </table>
+
+      <div class="codeblock">// Action:
+const increment = { type: 'INCREMENT', payload: 1 };
+
+// Action Creator:
+const add = (amount) => ({ type: 'ADD', payload: amount });
+
+// Reducer:
+function counterReducer(state = 0, action) {
+  switch(action.type) {
+    case 'INCREMENT': return state + 1;
+    case 'ADD': return state + action.payload;
+    default: return state;  // ← always return state as default!
+  }
+}
+
+// Store:
+const store = createStore(counterReducer);
+
+// Dispatch:
+store.dispatch({ type: 'INCREMENT' });
+
+// Read state:
+store.getState();</div>
+
+      <h3>Redux 3 Principles — Always Tested</h3>
+      <ul>
+        <li><b>1. Single source of truth</b> — entire app state in one store</li>
+        <li><b>2. State is read-only</b> — only way to change is dispatch(action)</li>
+        <li><b>3. Changes via pure functions</b> — reducers are pure functions</li>
+      </ul>
+
+      <div class="trap">
+        <p>🚨 Reducer Rules — violations cause bugs:</p>
+        <ul>
+          <li>NEVER mutate state directly: <code class="code">state.count++</code> ❌ → return new object ✅</li>
+          <li>ALWAYS return state in default case</li>
+          <li>No side effects (no API calls, no randomness) inside reducer</li>
+          <li>Reducers must be <b>pure functions</b></li>
+        </ul>
+      </div>
+
+      <h3>React-Redux Hooks</h3>
+      <table>
+        <tr><th>Hook</th><th>Purpose</th></tr>
+        <tr><td><code class="code">useSelector(state => state.x)</code></td><td>Read from Redux store</td></tr>
+        <tr><td><code class="code">useDispatch()</code></td><td>Get dispatch function</td></tr>
+      </table>
+
+      <div class="mcq"><div class="mcq-q">Q: Which of the following statements about Redux reducers is TRUE?</div><div class="mcq-opts">A) Reducers can mutate state directly  B) Reducers must be pure functions  C) Reducers can make API calls  D) Multiple reducers are not allowed</div><div class="mcq-ans">✅ B</div></div>
+      <div class="mcq"><div class="mcq-q">Q: What is the only way to change state in Redux?</div><div class="mcq-opts">A) Directly modify the store  B) Call setState  C) Dispatch an action  D) Use useEffect</div><div class="mcq-ans">✅ C</div></div>
+      <div class="mcq"><div class="mcq-q">Q: An Action in Redux must have:</div><div class="mcq-opts">A) Only a payload  B) A type property  C) Both type and payload  D) A reducer property</div><div class="mcq-ans">✅ B — type is required, payload is optional convention</div></div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic(this)">
+      <span class="badge badge-h">High</span>
+      <h2>Redux Middleware &amp; Redux Toolkit</h2>
+      <span class="importance">7/10</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h3>Middleware</h3>
+      <p>Middleware sits between dispatch and reducer — for side effects (API calls, logging).</p>
+      <ul>
+        <li><b>Redux Thunk</b> — allows dispatching functions (for async actions)</li>
+        <li><b>Redux Saga</b> — uses generators for complex async flows</li>
+      </ul>
+      <div class="codeblock">// Thunk — async action creator:
+const fetchUser = (id) => async (dispatch) => {
+  dispatch({ type: 'LOADING' });
+  const data = await fetch(`/api/user/${id}`).then(r => r.json());
+  dispatch({ type: 'USER_LOADED', payload: data });
+};</div>
+
+      <h3>Redux Toolkit (RTK) — Modern Redux</h3>
+      <table>
+        <tr><th>RTK API</th><th>Replaces</th><th>Purpose</th></tr>
+        <tr><td><code class="code">configureStore</code></td><td>createStore</td><td>Sets up store + devtools + middleware</td></tr>
+        <tr><td><code class="code">createSlice</code></td><td>action creators + reducer</td><td>Combines both in one</td></tr>
+        <tr><td><code class="code">createAsyncThunk</code></td><td>manual thunks</td><td>Async actions with pending/fulfilled/rejected</td></tr>
+      </table>
+
+      <div class="info">
+        <p><b>RTK allows state mutation in reducers!</b> It uses Immer library internally to produce immutable updates from "mutating" code. This is a common exam trap.</p>
+        <div class="codeblock">// In RTK createSlice reducer — this IS ok:
+state.count += 1; // RTK/Immer handles immutability internally</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL REVISION -->
+<div class="section" id="section-final">
+  <h2>Ultimate Placement Revision Sheet</h2>
+  <p style="margin-bottom:1rem">Top 20% concepts → 80% of marks. Study this before entering the exam hall.</p>
+
+  <div class="final-grid">
+    <div class="final-card" style="border-left:3px solid #E24B4A">
+      <h3>🔥 Closures</h3>
+      <ul>
+        <li>Inner fn remembers outer scope</li>
+        <li>var in loop → all log last value</li>
+        <li>let in loop → logs correct values</li>
+        <li>TDZ: let/const hoisted but not initialized</li>
+      </ul>
+    </div>
+    <div class="final-card" style="border-left:3px solid #7F77DD">
+      <h3>⚡ Promise/Async</h3>
+      <ul>
+        <li>3 states: pending, fulfilled, rejected</li>
+        <li>Microtask before macrotask (setTimeout)</li>
+        <li>A→D→C→B order (sync→promise→timeout)</li>
+        <li>async fn always returns Promise</li>
+        <li>Promise.all → fail fast</li>
+      </ul>
+    </div>
+    <div class="final-card" style="border-left:3px solid #1D9E75">
+      <h3>🪝 useState/useEffect</h3>
+      <ul>
+        <li>[] → runs once on mount</li>
+        <li>[dep] → runs when dep changes</li>
+        <li>No array → every render</li>
+        <li>Functional update for stale state</li>
+        <li>Hooks: top-level only!</li>
+      </ul>
+    </div>
+    <div class="final-card" style="border-left:3px solid #378ADD">
+      <h3>🗃️ Redux Rules</h3>
+      <ul>
+        <li>3 principles: 1 store, read-only, pure fn</li>
+        <li>Reducer: pure fn, no mutations</li>
+        <li>Action must have type</li>
+        <li>dispatch() = only way to update</li>
+        <li>useSelector / useDispatch hooks</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Most Important Formulas / Rules</h2>
+  <table>
+    <tr><th>Concept</th><th>Rule / Formula</th></tr>
+    <tr><td>Event order</td><td>sync → microtask (Promise) → macrotask (setTimeout)</td></tr>
+    <tr><td>useEffect deps</td><td>[] = once, [dep] = on change, none = always</td></tr>
+    <tr><td>Redux flow</td><td>Action → dispatch → Reducer → Store → UI</td></tr>
+    <tr><td>Closure</td><td>fn remembers variables from lexical scope at creation time</td></tr>
+    <tr><td>map/filter/reduce</td><td>All return new array (except reduce → single value)</td></tr>
+    <tr><td>Arrow fn this</td><td>Inherits outer this (no own this)</td></tr>
+    <tr><td>useMemo vs useCallback</td><td>useMemo → value, useCallback → function</td></tr>
+    <tr><td>Props</td><td>Read-only, parent → child, trigger re-render on change</td></tr>
+    <tr><td>Reducer rule</td><td>Pure function + always return state in default</td></tr>
+  </table>
+
+  <h2>Most Common Traps — Avoid These!</h2>
+  <div class="trap">
+    <ul>
+      <li><b>var in loop:</b> All callbacks share same var → all log final value. Fix: use let</li>
+      <li><b>Promise.all:</b> Rejects if ANY promise rejects. Use allSettled for "wait for all"</li>
+      <li><b>Execution order:</b> Promises (microtasks) run BEFORE setTimeout (macrotasks)</li>
+      <li><b>async fn return:</b> Always returns a Promise — even when returning plain value</li>
+      <li><b>Direct state mutation:</b> setObj({...obj, key: val}) not obj.key = val</li>
+      <li><b>Stale state:</b> Use setCount(prev => prev+1) not setCount(count+1)</li>
+      <li><b>useEffect no deps:</b> Runs after EVERY render — usually a bug</li>
+      <li><b>Reducer mutation:</b> NEVER state.x = val — return new state object</li>
+      <li><b>Redux action:</b> payload is optional, type is REQUIRED</li>
+      <li><b>Arrow fn this:</b> No own this — don't use as object methods if you need this</li>
+      <li><b>JSX className:</b> NOT class. htmlFor NOT for</li>
+      <li><b>Component name:</b> Must start with CAPITAL letter</li>
+      <li><b>preventDefault:</b> Does NOT stop bubbling — only stops default action</li>
+    </ul>
+  </div>
+
+  <h2>Top 10 Most Expected MCQ Patterns</h2>
+  <div class="mcq"><div class="mcq-q">1. What does [1,2,3].map(x => x*2).filter(x => x>2).reduce((a,b)=>a+b, 0) return?</div><div class="mcq-ans">✅ 10 — map:[2,4,6] → filter:[4,6] → reduce:10</div></div>
+  <div class="mcq"><div class="mcq-q">2. console.log("A"); setTimeout(()=>console.log("B"),0); Promise.resolve().then(()=>console.log("C")); console.log("D");</div><div class="mcq-ans">✅ A D C B — sync first, then microtask (Promise), then macrotask (setTimeout)</div></div>
+  <div class="mcq"><div class="mcq-q">3. What happens when useEffect has no dependency array?</div><div class="mcq-ans">✅ Runs after every render</div></div>
+  <div class="mcq"><div class="mcq-q">4. Which principle states Redux has a single store?</div><div class="mcq-ans">✅ "Single source of truth"</div></div>
+  <div class="mcq"><div class="mcq-q">5. var x=1; function f(){console.log(x); var x=2;} f() — what logs?</div><div class="mcq-ans">✅ undefined — var is hoisted inside function, initialized as undefined before log</div></div>
+  <div class="mcq"><div class="mcq-q">6. useMemo vs useCallback — which memoizes a value vs a function?</div><div class="mcq-ans">✅ useMemo → value, useCallback → function</div></div>
+  <div class="mcq"><div class="mcq-q">7. What is the purpose of the return in useEffect?</div><div class="mcq-ans">✅ Cleanup function — runs before next effect and on component unmount</div></div>
+  <div class="mcq"><div class="mcq-q">8. What is a pure function (required for Redux reducers)?</div><div class="mcq-ans">✅ Same input always gives same output, no side effects</div></div>
+  <div class="mcq"><div class="mcq-q">9. How does React-Redux connect component to store?</div><div class="mcq-ans">✅ useSelector() to read state, useDispatch() to dispatch actions</div></div>
+  <div class="mcq"><div class="mcq-q">10. In useReducer, what does dispatch({type:'INC'}) do?</div><div class="mcq-ans">✅ Sends action to reducer, which returns new state, triggering re-render</div></div>
+
+  <h2>Quick Memory Tricks</h2>
+  <div class="tip">
+    <ul>
+      <li><b>CLOSURE</b> = function + its backpack of remembered variables</li>
+      <li><b>Redux flow</b> = "DARS" — Dispatch → Action → Reducer → Store</li>
+      <li><b>useMemo</b> = Memo-izes the <b>M</b>ath (value/result)</li>
+      <li><b>useCallback</b> = Memo-izes the <b>C</b>allback (function)</li>
+      <li><b>Promise states</b> = "PFR" — Pending → Fulfilled or Rejected</li>
+      <li><b>Microtask before Macrotask</b> = Promise runs before setTimeout</li>
+      <li><b>var leaks, let blocks</b> — var = function scope leaks, let = block scope stays</li>
+      <li><b>Props are presents</b> — given by parent, you can't return them changed</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach((b,i) => {
+    b.classList.remove('active');
+    if(b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+}
+
+function toggleTopic(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if(chevron) chevron.parentElement.classList.toggle('open', !isOpen);
+}
+</script>
